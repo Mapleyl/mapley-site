@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get Started with Mapley</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#15181d; --muted:#5f6775; --muted2:#8a93a0;
+  --line:#e6e9ee; --teal:#13b9a6; --tealdk:#0a7d70; --tealdim:#e8faf7;
+  --dark:#0d1016; --dark2:#161b23; --field:#fbfcfd; --red:#c0504e; --reddim:#fbf0ef;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55;}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 60px;}
+.hero{background:radial-gradient(120% 140% at 85% 0%,#17313a 0%,var(--dark2) 38%,var(--dark) 100%);color:#fff;padding:30px 22px 34px;border-radius:0 0 22px 22px;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(19,185,166,.22),transparent 70%);}
+.heroinner{max-width:628px;margin:0 auto;position:relative;}
+.brandrow{display:flex;align-items:center;gap:9px;}
+.mk{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:2px;font-size:15px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,6.5vw,36px);font-weight:700;letter-spacing:-.6px;line-height:1.08;margin-top:22px;}
+.hero p{color:#aeb8c2;font-size:14.5px;font-weight:300;margin-top:12px;max-width:470px;}
+.hero .meta{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap;}
+.hero .meta .m{font-size:12px;color:#8f9aaa;}
+.hero .meta .m b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;color:#fff;font-weight:600;margin-bottom:1px;}
+.reassure{background:var(--tealdim);border:1px solid #c5efe9;border-radius:12px;padding:13px 15px;margin-top:20px;font-size:13.5px;color:#0a5c53;}
+.reassure b{color:var(--tealdk);}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;margin-top:16px;box-shadow:0 1px 2px rgba(20,24,32,.03);}
+.sh{display:flex;align-items:center;gap:11px;margin-bottom:4px;}
+.sh .n{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
+.sh .t{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.2px;}
+.sh .sd{font-size:12.5px;color:var(--muted);margin:2px 0 0 37px;}
+.f{margin-top:15px;}
+.f label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.f label .req{color:var(--teal);font-weight:700;}
+.f .hint{font-size:12px;color:var(--muted);font-weight:300;margin:-2px 0 7px;}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=time],textarea,select{
+  width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--field);
+  border:1px solid var(--line);border-radius:9px;padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s;}
+textarea{resize:vertical;min-height:70px;line-height:1.5;}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(19,185,166,.13);background:#fff;}
+input::placeholder,textarea::placeholder{color:#b2bac4;}
+.suffix{display:flex;align-items:stretch;}
+.suffix input{border-radius:9px 0 0 9px;border-right:none;}
+.suffix .sfx{display:flex;align-items:center;padding:0 13px;background:#eef1f4;border:1px solid var(--line);border-left:none;border-radius:0 9px 9px 0;font-size:13px;color:var(--muted);white-space:nowrap;}
+.drop{position:relative;border:1.5px dashed #c9d2db;border-radius:11px;background:var(--field);padding:16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;}
+.drop:hover{border-color:var(--teal);background:#fff;}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.drop .ic{width:34px;height:34px;border-radius:9px;background:var(--tealdim);color:var(--tealdk);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;}
+.drop .dt{font-size:13px;font-weight:600;color:var(--ink);}
+.drop .dh{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.drop.has{border-style:solid;border-color:var(--teal);background:#fff;}
+.filelist{font-size:12.5px;color:var(--tealdk);font-weight:500;margin-top:9px;text-align:left;display:none;}
+.filelist.show{display:block;}
+.filelist span{display:block;padding:2px 0;}
+.hrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f5;}
+.hrow:last-child{border-bottom:none;}
+.hrow .day{width:42px;font-size:13px;font-weight:600;color:var(--ink);flex:none;}
+.hrow .times{display:flex;align-items:center;gap:7px;flex:1;}
+.hrow .times input{padding:8px 9px;font-size:13px;}
+.hrow .times .to{font-size:12px;color:var(--muted2);}
+.hrow .closed{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;flex:none;user-select:none;}
+.hrow.isclosed .times{opacity:.32;pointer-events:none;}
+.svc{display:grid;grid-template-columns:1fr 78px 72px 30px;gap:8px;margin-top:9px;align-items:center;}
+.svc input{padding:9px 10px;font-size:13px;}
+.svc .del{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted2);font-size:16px;cursor:pointer;line-height:1;}
+.svc .del:hover{border-color:#e9b7b7;color:#c0504e;background:#fdf3f3;}
+.svchead{display:grid;grid-template-columns:1fr 78px 72px 30px;gap:8px;margin-top:4px;}
+.svchead span{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted2);font-weight:600;}
+.add{margin-top:11px;font-size:13px;font-weight:600;color:var(--tealdk);background:var(--tealdim);border:1px solid #c5efe9;border-radius:9px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.add:hover{background:#dcf6f1;}
+.barber{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:11px;background:var(--field);}
+.barber .bt{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.barber .bt b{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--ink);}
+.barber .bdel{font-size:12px;color:var(--muted2);background:none;border:none;cursor:pointer;}
+.barber .bdel:hover{color:#c0504e;}
+.chk{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:13px;color:var(--ink);cursor:pointer;}
+.chk input{width:17px;height:17px;accent-color:var(--teal);flex:none;}
+.seg{display:flex;gap:8px;margin-top:4px;}
+.seg label{flex:1;margin:0;position:relative;}
+.seg input{position:absolute;opacity:0;}
+.seg span{display:block;text-align:center;font-size:13px;font-weight:500;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--field);cursor:pointer;color:var(--muted);transition:all .13s;}
+.seg input:checked + span{border-color:var(--teal);background:var(--tealdim);color:var(--tealdk);font-weight:600;}
+.consent{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-top:16px;}
+.consent .chk{margin-top:0;align-items:flex-start;font-size:13px;color:#3c414a;line-height:1.5;}
+.submit{width:100%;margin-top:18px;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:#fff;background:var(--ink);border:none;border-radius:12px;padding:16px;cursor:pointer;letter-spacing:.2px;transition:background .15s,transform .05s;}
+.submit:hover{background:#000;}
+.submit:active{transform:translateY(1px);}
+.submit:disabled{opacity:.6;cursor:default;}
+.subnote{text-align:center;font-size:12px;color:var(--muted2);margin-top:11px;}
+.errbox{display:none;background:var(--reddim);border:1px solid #efcfcd;border-radius:11px;padding:12px 14px;margin-top:14px;font-size:13px;color:#8a2f2d;}
+.errbox.show{display:block;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.done{display:none;text-align:center;padding:38px 20px;}
+.done.show{display:block;}
+.done .big{width:62px;height:62px;border-radius:50%;background:var(--tealdim);border:2px solid var(--teal);color:var(--tealdk);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;font-family:'Space Grotesk',sans-serif;}
+.done h2{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.4px;}
+.done p{color:var(--muted);font-size:14.5px;margin-top:12px;max-width:380px;margin-left:auto;margin-right:auto;}
+.done .mk2{font-family:'Space Grotesk',sans-serif;letter-spacing:1px;color:var(--muted2);font-size:12px;margin-top:26px;}
+.foot{text-align:center;font-size:11.5px;color:var(--muted2);margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="heroinner">
+    <div class="brandrow"><span class="dot"></span><span class="mk">MAPLEY</span></div>
+    <h1>Let's get your shop online.</h1>
+    <p>A few details and we'll build your branded booking page for you — you don't touch a line of code. Fill in what you can; we'll take it from there.</p>
+    <div class="meta">
+      <div class="m"><b>~15 min</b>to fill in</div>
+      <div class="m"><b>~1 week</b>to go live</div>
+      <div class="m"><b>No setup fee</b>flat monthly</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<form id="form" autocomplete="on">
+  <div class="reassure"><b>Don't have everything to hand?</b> Send what you've got and come back for the rest — we can start with the essentials (shop, hours, services, team).</div>
+
+  <div class="hp"><label>Leave this empty<input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">1</span><span class="t">The shop</span></div>
+    <div class="f"><label>Shop name <span class="req">*</span></label><input type="text" id="shopName" placeholder="e.g. Saints &amp; Co"></div>
+    <div class="f"><label>Full address</label><input type="text" id="address" placeholder="Street, city, postcode"></div>
+    <div class="f"><label>Phone</label><input type="tel" id="phone" placeholder="Best number for customers"></div>
+    <div class="f"><label>Contact email <span class="req">*</span></label><input type="email" id="email" placeholder="you@shop.com"></div>
+    <div class="f"><label>Web address you'd like</label><div class="hint">Your booking page link — pick anything.</div>
+      <div class="suffix"><input type="text" id="web" placeholder="yourshop"><span class="sfx">.mapleytech.com</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">2</span><span class="t">Your look</span></div>
+    <div class="sd">What makes the page feel like your shop.</div>
+    <div class="f"><label>Logo</label><div class="hint">The actual artwork — PNG or JPG, best quality you have.</div>
+      <label class="drop" id="dropLogo"><input type="file" id="fileLogo" accept="image/*" onchange="pick(this,'flLogo')"><div class="ic">+</div><div class="dt">Upload your logo</div><div class="dh">PNG or JPG</div></label>
+      <div class="filelist" id="flLogo"></div>
+    </div>
+    <div class="f"><label>Video &amp; photos</label><div class="hint">A 10–20s clip of the shop plus a few cuts. Optional, but it lifts the page.</div>
+      <label class="drop" id="dropMedia"><input type="file" id="fileMedia" accept="image/*,video/*" multiple onchange="pick(this,'flMedia')"><div class="ic">+</div><div class="dt">Upload video &amp; photos</div><div class="dh">You can select several</div></label>
+      <div class="filelist" id="flMedia"></div>
+    </div>
+    <div class="f"><label>One line about the shop</label><div class="hint">A tagline for the top of the page.</div><input type="text" id="tagline" placeholder="e.g. Classic cuts, modern finish — Cardiff"></div>
+    <div class="f"><label>Instagram &amp; Google links</label><input type="text" id="socials" placeholder="Paste your profile links"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">3</span><span class="t">Opening hours</span></div>
+    <div class="sd">Toggle any day you're closed.</div>
+    <div id="hours" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">4</span><span class="t">Services &amp; prices</span></div>
+    <div class="sd">Add every service with its time and price.</div>
+    <div class="svchead"><span>Service</span><span>Mins</span><span>Price</span><span></span></div>
+    <div id="svcs"></div>
+    <button type="button" class="add" onclick="addSvc()">+ Add service</button>
+    <div class="f" style="margin-top:17px;"><label>Do prices differ by barber?</label><div class="hint">e.g. a director charges more than a junior.</div>
+      <div class="seg">
+        <label><input type="radio" name="vary" value="Same for all"><span>Same for all</span></label>
+        <label><input type="radio" name="vary" value="Differs by barber"><span>Differs by barber</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">5</span><span class="t">The team</span></div>
+    <div class="sd">One block per barber. Add as many as you need.</div>
+    <div id="barbers"></div>
+    <button type="button" class="add" onclick="addBarber()">+ Add barber</button>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">6</span><span class="t">Anything else</span></div>
+    <div class="f"><label>How you run things</label><div class="hint">Walk-ins, deposits, cancellation window, anything specific.</div><textarea id="notes" placeholder="Tell us anything that helps us set it up right."></textarea></div>
+  </div>
+
+  <div class="consent">
+    <label class="chk"><input type="checkbox" id="consent"><span>I'm happy for Mapley to use these details to build and run my booking page. I can ask for them to be changed or removed at any time.</span></label>
+  </div>
+
+  <div class="errbox" id="errbox"></div>
+  <button type="submit" class="submit" id="submitBtn">Send to the Mapley team</button>
+  <div class="subnote">Your go-live clock starts the moment this is with us.</div>
+</form>
+
+<div class="done" id="done">
+  <div class="big">✓</div>
+  <h2>That's with us.</h2>
+  <p>Thanks — the Mapley team has everything it needs to start building. We'll be in touch, and have you live within about a week.</p>
+  <div class="mk2">MAPLEY</div>
+</div>
+
+<p class="foot">Mapley — booking &amp; retention software for local barbershops</p>
+</div>
+
+<script>
+var API = 'https://saints.mapleytech.com';
+
+// hours
+var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var hrs=document.getElementById('hours');
+days.forEach(function(d,i){
+  var closed=(i===6);
+  var row=document.createElement('div');
+  row.className='hrow'+(closed?' isclosed':'');
+  row.dataset.day=d;
+  row.innerHTML='<div class="day">'+d+'</div>'+
+    '<div class="times"><input type="time" class="open" value="09:00"><span class="to">to</span><input type="time" class="close" value="18:00"></div>'+
+    '<label class="closed"><input type="checkbox" '+(closed?'checked':'')+' onchange="toggleClosed(this)"> Closed</label>';
+  hrs.appendChild(row);
+});
+function toggleClosed(cb){ cb.closest('.hrow').classList.toggle('isclosed',cb.checked); }
+
+// services
+var svcs=document.getElementById('svcs');
+function addSvc(name,mins,price){
+  var r=document.createElement('div');r.className='svc';
+  r.innerHTML='<input type="text" class="sname" placeholder="e.g. Skin fade" value="'+(name||'')+'">'+
+    '<input type="text" class="smin" placeholder="30" value="'+(mins||'')+'">'+
+    '<input type="text" class="sprice" placeholder="£18" value="'+(price||'')+'">'+
+    '<button type="button" class="del" onclick="this.closest(\'.svc\').remove()">×</button>';
+  svcs.appendChild(r);
+}
+addSvc('Skin fade','30','£18'); addSvc('Cut & beard','45','£25'); addSvc('','','');
+
+// barbers
+var barbers=document.getElementById('barbers');var bn=0;
+function addBarber(){
+  bn++;var b=document.createElement('div');b.className='barber';
+  b.innerHTML='<div class="bt"><b>Barber '+bn+'</b><button type="button" class="bdel" onclick="this.closest(\'.barber\').remove()">Remove</button></div>'+
+    '<div class="f" style="margin-top:8px;"><label>Name</label><input type="text" class="bname" placeholder="Barber name"></div>'+
+    '<div class="f"><label>Experience & working days</label><input type="text" class="bexp" placeholder="e.g. 8 yrs — Tue to Sat"></div>'+
+    '<div class="f"><label>Photo</label><label class="drop"><input type="file" class="bphoto" accept="image/*" onchange="pick(this)"><div class="ic">+</div><div class="dt">Upload photo</div></label><div class="filelist"></div></div>'+
+    '<label class="chk"><input type="checkbox" class="bapp"> Apprentice on stepped pricing</label>'+
+    '<div class="f"><label>How they take payment</label><div class="hint">Cash / bank transfer. Bank details stay private — never shown on the page.</div><input type="text" class="bpay" placeholder="e.g. Bank transfer — sort 00-00-00, acc 00000000"></div>';
+  barbers.appendChild(b);
+}
+addBarber();
+
+// file picker display
+function pick(input,listId){
+  var list = listId ? document.getElementById(listId) : input.closest('.f').querySelector('.filelist');
+  var drop = input.closest('.drop');
+  if(input.files.length){
+    drop.classList.add('has');
+    list.classList.add('show');
+    list.innerHTML='';
+    for(var i=0;i<input.files.length;i++){ var s=document.createElement('span'); s.textContent='✓ '+input.files[i].name; list.appendChild(s); }
+  }
+}
+
+// ---- submission ----
+function val(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
+function readFile(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){ res(fr.result); };
+    fr.onerror=function(){ rej(new Error('read failed')); };
+    fr.readAsDataURL(file);
+  });
+}
+async function uploadFile(file){
+  var dataURL = await readFile(file);
+  var r = await fetch(API+'/api/onboarding/upload', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ contentType:file.type, dataBase64:dataURL })
+  });
+  var j = await r.json().catch(function(){return{};});
+  if(!r.ok || !j.success) throw new Error(j.error||'Upload failed');
+  return j.url;
+}
+function collectHours(){
+  return Array.prototype.map.call(document.querySelectorAll('.hrow'), function(row){
+    var day=row.dataset.day;
+    if(row.classList.contains('isclosed')) return day+': Closed';
+    return day+': '+row.querySelector('.open').value+'–'+row.querySelector('.close').value;
+  }).join('\n');
+}
+function collectServices(){
+  return Array.prototype.map.call(document.querySelectorAll('.svc'), function(r){
+    var n=r.querySelector('.sname').value.trim(); if(!n) return '';
+    var m=r.querySelector('.smin').value.trim(), p=r.querySelector('.sprice').value.trim();
+    return n+(m?' — '+m+' min':'')+(p?' — '+p:'');
+  }).filter(Boolean).join('\n');
+}
+function collectTeam(){
+  return Array.prototype.map.call(document.querySelectorAll('.barber'), function(b){
+    var n=b.querySelector('.bname').value.trim(); if(!n) return '';
+    var e=b.querySelector('.bexp').value.trim(), pay=b.querySelector('.bpay').value.trim();
+    var app=b.querySelector('.bapp').checked?' [apprentice]':'';
+    return n+(e?' — '+e:'')+(pay?' — pays: '+pay:'')+app;
+  }).filter(Boolean).join('\n');
+}
+function varyVal(){ var r=document.querySelector('input[name="vary"]:checked'); return r?r.value:''; }
+
+var submitting=false;
+document.getElementById('form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(submitting) return;
+  var err=document.getElementById('errbox'), btn=document.getElementById('submitBtn');
+  err.classList.remove('show');
+
+  if(!val('shopName') || !val('email')){
+    err.textContent='Please add at least a shop name and a contact email.'; err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth',block:'center'}); return;
+  }
+
+  submitting=true; btn.disabled=true; btn.textContent='Uploading & sending…';
+  try{
+    // gather + upload files (logo first, then media, then barber photos)
+    var files=[];
+    var fl=document.getElementById('fileLogo'); if(fl.files[0]) files.push(fl.files[0]);
+    var fm=document.getElementById('fileMedia'); for(var i=0;i<fm.files.length;i++) files.push(fm.files[i]);
+    document.querySelectorAll('.bphoto').forEach(function(bp){ if(bp.files[0]) files.push(bp.files[0]); });
+    var media=[];
+    for(var k=0;k<files.length;k++){
+      try{ media.push(await uploadFile(files[k])); }catch(e2){ /* skip a failed file, keep going */ }
+    }
+
+    var payload={
+      website: val('hp'),            // honeypot
+      shopName: val('shopName'), address: val('address'), phone: val('phone'),
+      email: val('email'), web: val('web'), tagline: val('tagline'), socials: val('socials'),
+      hours: collectHours(), services: collectServices(), varyByBarber: varyVal(),
+      team: collectTeam(), notes: val('notes'),
+      consent: document.getElementById('consent').checked, media: media
+    };
+    var r = await fetch(API+'/api/onboarding', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    var j = await r.json().catch(function(){return{};});
+    if(!r.ok || !j.success) throw new Error(j.error||'Something went wrong.');
+
+    document.getElementById('form').style.display='none';
+    var d=document.getElementById('done'); d.classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e3){
+    submitting=false; btn.disabled=false; btn.textContent='Send to the Mapley team';
+    err.textContent = (e3 && e3.message) ? e3.message+' Please try again.' : 'Could not send — please try again.';
+    err.classList.add('show'); err.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+</script>
+</body>
+</html>
