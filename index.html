@@ -4,33 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapley</title>
-<meta name="description" content="Booking & retention software for any local service business.">
+<meta name="description" content="Booking & retention software for any local service business. Flat fee, no cut of your takings, first month free.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#0d1016;--dark2:#161b23;--teal:#13b9a6;--ink:#eef1f5;--muted:#aeb8c2;}
+:root{--dark:#0d1016;--dark2:#161b23;--teal:#13b9a6;--tealdk:#0a7d70;--tealdim:#e8faf7;--ink:#eef1f5;--muted:#aeb8c2;--bg:#f5f6f8;--card:#fff;--line:#e6e9ee;--ink2:#15181d;--muted2:#5f6775;--muted3:#8a93a0;}
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;}
-body{font-family:Inter,-apple-system,sans-serif;background:radial-gradient(130% 120% at 80% 0%,#17313a 0%,var(--dark2) 42%,var(--dark) 100%);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px;line-height:1.55;}
-.wrap{max-width:560px;text-align:center;position:relative;}
-.brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px;}
+body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--ink2);-webkit-font-smoothing:antialiased;line-height:1.55;}
+/* hero */
+.hero{background:radial-gradient(130% 120% at 80% 0%,#17313a 0%,var(--dark2) 42%,var(--dark) 100%);color:var(--ink);padding:48px 20px 54px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(19,185,166,.18),transparent 70%);}
+.hi{max-width:580px;margin:0 auto;position:relative;}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal);}
-.mk{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:3px;font-size:17px;}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,8vw,52px);font-weight:700;letter-spacing:-1px;line-height:1.05;}
-p.lead{color:var(--muted);font-size:clamp(15px,4vw,17px);font-weight:300;margin:18px auto 0;max-width:440px;}
-.cta{display:inline-block;margin-top:34px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:.2px;color:var(--dark);background:var(--teal);text-decoration:none;padding:15px 30px;border-radius:12px;transition:transform .08s,box-shadow .2s;box-shadow:0 8px 30px rgba(19,185,166,.28);}
+.mk{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:3px;font-size:16px;}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,8vw,52px);font-weight:700;letter-spacing:-1px;line-height:1.05;}
+.hero .lead{color:var(--muted);font-size:clamp(15px,4vw,17px);font-weight:300;margin:18px auto 0;max-width:460px;}
+.cta{display:inline-block;margin-top:28px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--dark);background:var(--teal);text-decoration:none;padding:15px 30px;border-radius:12px;transition:transform .08s,box-shadow .2s;box-shadow:0 8px 30px rgba(19,185,166,.28);}
 .cta:hover{transform:translateY(-1px);box-shadow:0 10px 36px rgba(19,185,166,.4);}
-.sub{color:#7f8a97;font-size:12.5px;margin-top:22px;}
-.foot{position:absolute;left:0;right:0;bottom:-70px;color:#5c6672;font-size:11.5px;}
+.cta .free{display:block;font-family:Inter,sans-serif;font-size:11.5px;font-weight:500;color:rgba(13,16,22,.7);margin-top:2px;letter-spacing:0;}
+.trust{display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.trust span{font-size:12.5px;color:#8f9aaa;}
+.trust b{color:#fff;font-weight:500;}
+/* difference */
+.diff{max-width:640px;margin:0 auto;padding:46px 18px 10px;}
+.kick{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:600;text-align:center;}
+.diff h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(25px,6.5vw,36px);font-weight:700;letter-spacing:-.6px;text-align:center;margin-top:10px;line-height:1.1;}
+.diff .ds{text-align:center;color:var(--muted2);font-size:14.5px;font-weight:300;margin-top:12px;max-width:430px;margin-left:auto;margin-right:auto;}
+.dgrid{margin-top:30px;}
+.d{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);}
+.d:last-child{border-bottom:none;}
+.d .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tealdim);color:var(--tealdk);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;}
+.d .h{font-family:'Space Grotesk',sans-serif;font-size:clamp(19px,4.5vw,23px);font-weight:700;letter-spacing:-.3px;line-height:1.15;}
+.d .p{font-size:14px;color:var(--muted2);margin-top:6px;}
+.d .p b{color:var(--ink2);font-weight:600;}
+.vs{font-size:11.5px;color:var(--muted3);font-weight:500;margin-top:7px;font-style:italic;}
+/* free band */
+.freeband{max-width:640px;margin:18px auto 0;padding:0 18px;}
+.freeband .inner{background:radial-gradient(120% 160% at 85% 0%,#17313a,var(--dark));color:#fff;border-radius:18px;padding:26px 24px;text-align:center;position:relative;overflow:hidden;}
+.freeband .inner::after{content:"";position:absolute;left:-40px;bottom:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(19,185,166,.22),transparent 70%);}
+.freeband .big{font-family:'Space Grotesk',sans-serif;font-size:clamp(23px,6vw,30px);font-weight:700;letter-spacing:-.5px;position:relative;}
+.freeband .big em{color:var(--teal);font-style:normal;}
+.freeband .sub{color:#aeb8c2;font-size:14px;font-weight:300;margin-top:10px;position:relative;}
+/* pricing */
+.pricing{max-width:680px;margin:0 auto;padding:44px 16px 50px;}
+.pricing h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,6vw,32px);font-weight:700;letter-spacing:-.5px;text-align:center;margin-top:10px;}
+.psub{text-align:center;color:var(--muted2);font-size:14.5px;font-weight:300;margin-top:10px;max-width:440px;margin-left:auto;margin-right:auto;}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
+.chip{font-size:13px;font-weight:600;color:var(--muted2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:all .13s;}
+.chip:hover{border-color:var(--teal);}
+.chip.on{color:var(--tealdk);background:var(--tealdim);border-color:#c5efe9;}
+.tiers{display:flex;gap:12px;margin-top:20px;}
+.tier{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 14px;text-align:center;box-shadow:0 1px 2px rgba(20,24,32,.03);position:relative;}
+.tier.mid{border-color:var(--teal);box-shadow:0 8px 30px rgba(19,185,166,.14);}
+.tier .pop{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+.tier .band{font-size:12px;color:var(--muted3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;min-height:15px;}
+.tier .price{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-1px;margin-top:8px;}
+.tier .per{font-size:12px;color:var(--muted2);font-weight:400;}
+.pcta{text-align:center;margin-top:28px;}
+.pcta a{display:inline-block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:#fff;background:var(--ink2);text-decoration:none;padding:15px 30px;border-radius:12px;}
+.pcta a:hover{background:#000;}
+.pcta .fine{font-size:12px;color:var(--muted3);margin-top:12px;}
+.foot{text-align:center;font-size:11.5px;color:var(--muted3);padding:0 16px 40px;}
+.foot .m{font-family:'Space Grotesk',sans-serif;letter-spacing:1px;color:var(--muted2);}
+@media (max-width:460px){.tier .price{font-size:28px;}.tier{padding:20px 8px;}.tiers{gap:8px;}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand"><span class="dot"></span><span class="mk">MAPLEY</span></div>
-  <h1>Your shop,<br>booked out.</h1>
-  <p class="lead">Booking and retention software for any local service business — a branded booking page, fewer no-shows, and a quiet engine that brings your customers back.</p>
-  <a class="cta" href="/getstarted">Get your shop online &rarr;</a>
-  <div class="sub">Already a customer? Your booking page link was sent to you directly.</div>
-  <div class="foot">Mapley Technology</div>
+<div class="hero">
+  <div class="hi">
+    <div class="brand"><span class="dot"></span><span class="mk">MAPLEY</span></div>
+    <h1>Your business,<br>booked out.</h1>
+    <p class="lead">Booking and retention software for any local service business — a branded booking page, fewer no-shows, and a quiet engine that brings your customers back.</p>
+    <a class="cta" href="/getstarted">Get your business online &rarr;<span class="free">First month free — nothing to lose</span></a>
+    <div class="trust"><span><b>No setup fee</b></span><span><b>No cut</b> of your takings</span><span><b>Live in ~1 week</b></span></div>
+  </div>
 </div>
+
+<div class="diff">
+  <div class="kick">Why Mapley</div>
+  <h2>Not another booking app.</h2>
+  <p class="ds">The big systems rent your customers back to you and skim every payment. We do the opposite.</p>
+  <div class="dgrid">
+    <div class="d"><div class="ic">%</div><div><div class="h">We never touch your takings.</div><div class="p">One flat monthly fee — <b>you keep 100% of every payment.</b></div><div class="vs">The big booking apps take a cut of every booking. We take none.</div></div></div>
+    <div class="d"><div class="ic">★</div><div><div class="h">Your customers stay yours.</div><div class="p">Your list, your relationships — <b>not a marketplace renting them back to you.</b></div><div class="vs">You're never competing with a directory for your own regulars.</div></div></div>
+    <div class="d"><div class="ic">↻</div><div><div class="h">We bring customers back.</div><div class="p">A quiet win-back engine spots who's drifted and nudges them in — <b>the bit that pays for itself.</b></div><div class="vs">Nobody else leads with this. It's the whole point of Mapley.</div></div></div>
+  </div>
+</div>
+
+<div class="freeband">
+  <div class="inner">
+    <div class="big">Try it <em>free</em> for a month.</div>
+    <div class="sub">Set up, see it working, win customers back — before you pay a penny. Nothing to lose.</div>
+  </div>
+</div>
+
+<div class="pricing">
+  <div class="kick">Simple pricing</div>
+  <h2>One flat fee. That's it.</h2>
+  <p class="psub">Priced by the size of your team — whatever your team looks like.</p>
+
+  <div class="chips" id="chips">
+    <span class="chip on" data-unit="chairs">Barber</span>
+    <span class="chip" data-unit="stylists">Salon</span>
+    <span class="chip" data-unit="vans">Mobile / cleaning</span>
+    <span class="chip" data-unit="people">Anything else</span>
+  </div>
+
+  <div class="tiers">
+    <div class="tier"><div class="band">1–2 <span class="u">chairs</span></div><div class="price">£39<span class="per">/mo</span></div></div>
+    <div class="tier mid"><div class="pop">Most businesses</div><div class="band">3–4 <span class="u">chairs</span></div><div class="price">£49<span class="per">/mo</span></div></div>
+    <div class="tier"><div class="band">5+ <span class="u">chairs</span></div><div class="price">£59<span class="per">/mo</span></div></div>
+  </div>
+
+  <div class="pcta">
+    <a href="/getstarted">Get your business online &rarr;</a>
+    <div class="fine">First month free · no setup fee · cancel anytime</div>
+  </div>
+</div>
+
+<p class="foot"><span class="m">MAPLEY</span><br>Booking &amp; retention software for local service businesses</p>
+
+<script>
+var chips=document.getElementById('chips');
+chips.addEventListener('click',function(e){
+  var c=e.target.closest('.chip'); if(!c)return;
+  chips.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+  c.classList.add('on');
+  var unit=c.dataset.unit;
+  document.querySelectorAll('.tier .u').forEach(function(u){ u.textContent=unit; });
+});
+</script>
 </body>
 </html>
