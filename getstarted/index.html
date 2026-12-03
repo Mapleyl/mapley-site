@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Get Started with Mapley</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#15181d;--muted:#5f6775;--muted2:#8a93a0;--line:#e6e9ee;--teal:#13b9a6;--tealdk:#0a7d70;--tealdim:#e8faf7;--dark:#0d1016;--dark2:#161b23;--field:#fbfcfd;--red:#c0504e;--reddim:#fbf0ef;}
@@ -112,9 +114,22 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
       <label>What's your business?</label>
       <select id="businessType" onchange="chooseBiz(this.value)">
         <option value="" disabled selected>Choose your type…</option>
+        <option>Aesthetics clinic</option>
         <option>Barber</option>
+        <option>Beauty salon</option>
+        <option>Car valeting</option>
         <option>Carpet cleaning</option>
         <option>Commercial cleaning</option>
+        <option>Dog grooming</option>
+        <option>Domestic cleaning</option>
+        <option>Driving instructor</option>
+        <option>Hairdresser</option>
+        <option>Massage / sports therapy</option>
+        <option>Nail salon</option>
+        <option>Oven cleaning</option>
+        <option>Personal trainer</option>
+        <option>Physiotherapy</option>
+        <option>Tattoo &amp; piercing</option>
         <option>Window cleaning</option>
         <option>Other</option>
       </select>
@@ -228,6 +243,32 @@ var SETS = {
     {t:'How you work', fields:[{type:'textarea', id:'notes', label:'Anything else', hint:'Round schedule, payment (cash / BACS / GoCardless), access & gates, reach limits.', ph:'Anything that helps us set it up right.'}]}
   ]},
 
+  // Neutral template for appointment businesses based at a premises (salon, nails, tattoo, clinic, grooming, PT…)
+  'venue': { name:'business', mediaHint:'A few photos of your place and your work; a short clip lifts it.', sections:[
+    basics(false),
+    {t:'Opening hours', sd:'Toggle any day you’re closed.', fields:[{type:'hours'}]},
+    {t:'Services & prices', sd:'Add every service with its time and price.', fields:[
+      {type:'services', cols:3, id:'services', example:'e.g. your main service'},
+      {type:'seg', id:'vary', label:'Do prices differ by staff member?', options:['Same for all','Differs by person']}
+    ]},
+    {t:'The team', sd:'One block per team member.', fields:[{type:'team', id:'team', noun:'Team member'}]},
+    {t:'Anything else', fields:[{type:'textarea', id:'notes', label:'How you run things', hint:'Walk-ins, deposits, cancellation window.', ph:'Anything that helps us set it up right.'}]}
+  ]},
+  // Neutral template for mobile businesses that travel to the customer (valeting, oven cleaning, mobile grooming, instructors…)
+  'mobile': { name:'business', mediaHint:'Before & afters or photos of your work; a short clip helps.', sections:[
+    basics(true),
+    {t:'Availability', sd:'How customers can book you.', fields:[
+      {type:'text', id:'days', label:'Days you take jobs', ph:'e.g. Mon–Sat'},
+      {type:'select', id:'notice', label:'How much notice you usually need', options:['Same day','1–2 days','Within the week','Flexible']}
+    ]},
+    {t:'Services & prices', sd:'What you do and what it costs.', fields:[
+      {type:'services', cols:2, id:'services', example:'e.g. your main services'},
+      {type:'seg', id:'pricing', label:'How do you price?', options:['Fixed per job','Per item','Quote on request']}
+    ]},
+    {t:'You & your team', sd:'Just you, or a team?', fields:[{type:'team', id:'team', noun:'Team member'}]},
+    {t:'How you work', fields:[{type:'textarea', id:'notes', label:'Anything else', hint:'Travel radius, deposit, cancellation, access.', ph:'Anything that helps us set it up right.'}]}
+  ]},
+
   'Other': { name:'business', mediaHint:'A few photos of your work, and a short clip if you have one.', sections:[
     basics(true),
     {t:'Availability', fields:[
@@ -258,10 +299,18 @@ function fieldHtml(f, mediaHint){
   return '<div class="f"><label>'+f.label+(f.req?' <span class="req">*</span>':'')+'</label>'+(f.hint?'<div class="hint">'+f.hint+'</div>':'')+'<input type="'+f.type+'" data-id="'+f.id+'" placeholder="'+esc(f.ph||'')+'"></div>';
 }
 
+// Route each business type to a question-set template (config, not cloning).
+var ROUTE = {
+  'Barber':'Barber', 'Carpet cleaning':'Carpet cleaning', 'Commercial cleaning':'Commercial cleaning', 'Window cleaning':'Window cleaning',
+  'Aesthetics clinic':'venue', 'Beauty salon':'venue', 'Dog grooming':'venue', 'Hairdresser':'venue', 'Massage / sports therapy':'venue',
+  'Nail salon':'venue', 'Personal trainer':'venue', 'Physiotherapy':'venue', 'Tattoo & piercing':'venue',
+  'Car valeting':'mobile', 'Domestic cleaning':'mobile', 'Driving instructor':'mobile', 'Oven cleaning':'mobile',
+  'Other':'Other'
+};
 function render(type){
-  var cfg=SETS[type]; if(!cfg) return;
+  var cfg=SETS[ROUTE[type]||'Other']; if(!cfg) return;
   document.getElementById('setChip').textContent=type;
-  document.getElementById('setName').textContent=cfg.name;
+  document.getElementById('setName').textContent=(type==='Other'?'business':type.toLowerCase());
   var secs=cfg.sections.slice(); secs.splice(1,0,LOOK);
   var host=document.getElementById('sections'); host.innerHTML='';
   secs.forEach(function(sec,i){
