@@ -106,7 +106,7 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
 <div class="hero">
   <div class="heroinner">
     <div class="brandrow"><span class="dot"></span><span class="mk">MAPLEY</span></div>
-    <h1>Let's get your shop online.</h1>
+    <h1>Let's get your business online.</h1>
     <p>A few details and we'll build your branded booking page for you — you don't touch a line of code. Fill in what you can; we'll take it from there.</p>
     <div class="meta">
       <div class="m"><b>~15 min</b>to fill in</div>
@@ -118,13 +118,28 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
 
 <div class="wrap">
 <form id="form" autocomplete="on">
-  <div class="reassure"><b>Don't have everything to hand?</b> Send what you've got and come back for the rest — we can start with the essentials (shop, hours, services, team).</div>
+  <div class="reassure"><b>Don't have everything to hand?</b> Send what you've got and come back for the rest — we can start with the essentials (business, hours, services, team).</div>
 
   <div class="hp"><label>Leave this empty<input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
 
   <div class="sec">
-    <div class="sh"><span class="n">1</span><span class="t">The shop</span></div>
-    <div class="f"><label>Shop name <span class="req">*</span></label><input type="text" id="shopName" placeholder="e.g. Saints &amp; Co"></div>
+    <div class="sh"><span class="n">1</span><span class="t">Your business</span></div>
+    <div class="sd">So we set you up with the right kind of booking page.</div>
+    <div class="f"><label>What's your business? <span class="req">*</span></label>
+      <select id="businessType">
+        <option value="" disabled selected>Choose your type…</option>
+        <option>Barber</option>
+        <option>Carpet cleaning</option>
+        <option>Commercial cleaning</option>
+        <option>Window cleaning</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="n">2</span><span class="t">The basics</span></div>
+    <div class="f"><label>Business name <span class="req">*</span></label><input type="text" id="shopName" placeholder="e.g. Saints &amp; Co"></div>
     <div class="f"><label>Full address</label><input type="text" id="address" placeholder="Street, city, postcode"></div>
     <div class="f"><label>Phone</label><input type="tel" id="phone" placeholder="Best number for customers"></div>
     <div class="f"><label>Contact email <span class="req">*</span></label><input type="email" id="email" placeholder="you@shop.com"></div>
@@ -134,49 +149,49 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
   </div>
 
   <div class="sec">
-    <div class="sh"><span class="n">2</span><span class="t">Your look</span></div>
-    <div class="sd">What makes the page feel like your shop.</div>
+    <div class="sh"><span class="n">3</span><span class="t">Your look</span></div>
+    <div class="sd">What makes the page feel like you.</div>
     <div class="f"><label>Logo</label><div class="hint">The actual artwork — PNG or JPG, best quality you have.</div>
       <label class="drop" id="dropLogo"><input type="file" id="fileLogo" accept="image/*" onchange="pick(this,'flLogo')"><div class="ic">+</div><div class="dt">Upload your logo</div><div class="dh">PNG or JPG</div></label>
       <div class="filelist" id="flLogo"></div>
     </div>
-    <div class="f"><label>Video &amp; photos</label><div class="hint">A 10–20s clip of the shop plus a few cuts. Optional, but it lifts the page.</div>
+    <div class="f"><label>Video &amp; photos</label><div class="hint">A 10–20s clip plus a few photos of your work. Optional, but it lifts the page.</div>
       <label class="drop" id="dropMedia"><input type="file" id="fileMedia" accept="image/*,video/*" multiple onchange="pick(this,'flMedia')"><div class="ic">+</div><div class="dt">Upload video &amp; photos</div><div class="dh">You can select several</div></label>
       <div class="filelist" id="flMedia"></div>
     </div>
-    <div class="f"><label>One line about the shop</label><div class="hint">A tagline for the top of the page.</div><input type="text" id="tagline" placeholder="e.g. Classic cuts, modern finish — Cardiff"></div>
+    <div class="f"><label>One line about the business</label><div class="hint">A tagline for the top of the page.</div><input type="text" id="tagline" placeholder="e.g. Trusted local service — Cardiff"></div>
     <div class="f"><label>Instagram &amp; Google links</label><input type="text" id="socials" placeholder="Paste your profile links"></div>
   </div>
 
   <div class="sec">
-    <div class="sh"><span class="n">3</span><span class="t">Opening hours</span></div>
+    <div class="sh"><span class="n">4</span><span class="t">Opening hours</span></div>
     <div class="sd">Toggle any day you're closed.</div>
     <div id="hours" style="margin-top:12px;"></div>
   </div>
 
   <div class="sec">
-    <div class="sh"><span class="n">4</span><span class="t">Services &amp; prices</span></div>
+    <div class="sh"><span class="n">5</span><span class="t">Services &amp; prices</span></div>
     <div class="sd">Add every service with its time and price.</div>
     <div class="svchead"><span>Service</span><span>Mins</span><span>Price</span><span></span></div>
     <div id="svcs"></div>
     <button type="button" class="add" onclick="addSvc()">+ Add service</button>
-    <div class="f" style="margin-top:17px;"><label>Do prices differ by barber?</label><div class="hint">e.g. a director charges more than a junior.</div>
+    <div class="f" style="margin-top:17px;"><label>Do prices differ by staff member?</label><div class="hint">e.g. a senior charges more than a junior.</div>
       <div class="seg">
         <label><input type="radio" name="vary" value="Same for all"><span>Same for all</span></label>
-        <label><input type="radio" name="vary" value="Differs by barber"><span>Differs by barber</span></label>
+        <label><input type="radio" name="vary" value="Differs by person"><span>Differs by person</span></label>
       </div>
     </div>
   </div>
 
   <div class="sec">
-    <div class="sh"><span class="n">5</span><span class="t">The team</span></div>
-    <div class="sd">One block per barber. Add as many as you need.</div>
+    <div class="sh"><span class="n">6</span><span class="t">The team</span></div>
+    <div class="sd">One block per team member. Add as many as you need.</div>
     <div id="barbers"></div>
-    <button type="button" class="add" onclick="addBarber()">+ Add barber</button>
+    <button type="button" class="add" onclick="addBarber()">+ Add team member</button>
   </div>
 
   <div class="sec">
-    <div class="sh"><span class="n">6</span><span class="t">Anything else</span></div>
+    <div class="sh"><span class="n">7</span><span class="t">Anything else</span></div>
     <div class="f"><label>How you run things</label><div class="hint">Walk-ins, deposits, cancellation window, anything specific.</div><textarea id="notes" placeholder="Tell us anything that helps us set it up right."></textarea></div>
   </div>
 
@@ -196,7 +211,7 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
   <div class="mk2">MAPLEY</div>
 </div>
 
-<p class="foot">Mapley — booking &amp; retention software for local barbershops</p>
+<p class="foot">Mapley — booking &amp; retention software for local service businesses</p>
 </div>
 
 <script>
@@ -221,23 +236,23 @@ function toggleClosed(cb){ cb.closest('.hrow').classList.toggle('isclosed',cb.ch
 var svcs=document.getElementById('svcs');
 function addSvc(name,mins,price){
   var r=document.createElement('div');r.className='svc';
-  r.innerHTML='<input type="text" class="sname" placeholder="e.g. Skin fade" value="'+(name||'')+'">'+
+  r.innerHTML='<input type="text" class="sname" placeholder="e.g. a service" value="'+(name||'')+'">'+
     '<input type="text" class="smin" placeholder="30" value="'+(mins||'')+'">'+
     '<input type="text" class="sprice" placeholder="£18" value="'+(price||'')+'">'+
     '<button type="button" class="del" onclick="this.closest(\'.svc\').remove()">×</button>';
   svcs.appendChild(r);
 }
-addSvc('Skin fade','30','£18'); addSvc('Cut & beard','45','£25'); addSvc('','','');
+addSvc('','',''); addSvc('','',''); addSvc('','','');
 
 // barbers
 var barbers=document.getElementById('barbers');var bn=0;
 function addBarber(){
   bn++;var b=document.createElement('div');b.className='barber';
-  b.innerHTML='<div class="bt"><b>Barber '+bn+'</b><button type="button" class="bdel" onclick="this.closest(\'.barber\').remove()">Remove</button></div>'+
-    '<div class="f" style="margin-top:8px;"><label>Name</label><input type="text" class="bname" placeholder="Barber name"></div>'+
+  b.innerHTML='<div class="bt"><b>Team member '+bn+'</b><button type="button" class="bdel" onclick="this.closest(\'.barber\').remove()">Remove</button></div>'+
+    '<div class="f" style="margin-top:8px;"><label>Name</label><input type="text" class="bname" placeholder="Name"></div>'+
     '<div class="f"><label>Experience & working days</label><input type="text" class="bexp" placeholder="e.g. 8 yrs — Tue to Sat"></div>'+
     '<div class="f"><label>Photo</label><label class="drop"><input type="file" class="bphoto" accept="image/*" onchange="pick(this)"><div class="ic">+</div><div class="dt">Upload photo</div></label><div class="filelist"></div></div>'+
-    '<label class="chk"><input type="checkbox" class="bapp"> Apprentice on stepped pricing</label>'+
+    '<label class="chk"><input type="checkbox" class="bapp"> Trainee / junior on different pricing</label>'+
     '<div class="f"><label>How they take payment</label><div class="hint">Cash / bank transfer. Bank details stay private — never shown on the page.</div><input type="text" class="bpay" placeholder="e.g. Bank transfer — sort 00-00-00, acc 00000000"></div>';
   barbers.appendChild(b);
 }
@@ -306,8 +321,8 @@ document.getElementById('form').addEventListener('submit', async function(e){
   var err=document.getElementById('errbox'), btn=document.getElementById('submitBtn');
   err.classList.remove('show');
 
-  if(!val('shopName') || !val('email')){
-    err.textContent='Please add at least a shop name and a contact email.'; err.classList.add('show');
+  if(!val('businessType') || !val('shopName') || !val('email')){
+    err.textContent='Please choose your business type and add a business name and contact email.'; err.classList.add('show');
     err.scrollIntoView({behavior:'smooth',block:'center'}); return;
   }
 
@@ -325,6 +340,7 @@ document.getElementById('form').addEventListener('submit', async function(e){
 
     var payload={
       website: val('hp'),            // honeypot
+      businessType: val('businessType'),
       shopName: val('shopName'), address: val('address'), phone: val('phone'),
       email: val('email'), web: val('web'), tagline: val('tagline'), socials: val('socials'),
       hours: collectHours(), services: collectServices(), varyByBarber: varyVal(),
