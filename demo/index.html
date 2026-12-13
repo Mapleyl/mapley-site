@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Make a demo · Mapley</title>
+<title>See your booking page · Mapley</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#15181d;--muted:#5f6775;--line:#e6e9ee;--teal:#13b9a6;--tealdk:#0a7d70;--tealdim:#e8faf7;--dark:#0d1016;--red:#b42318;}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;}
+[hidden]{display:none!important;}
 body{font-family:Inter,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;}
 input,select,button{font-family:inherit;}
 @media (max-width:899px){input,select,textarea{font-size:16px!important;}}
@@ -31,7 +31,7 @@ input,select,button{font-family:inherit;}
 .f input[type=text],.f input[type=password],.f select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;background:#fff;color:var(--ink);min-height:48px;}
 .f input:focus,.f select:focus{outline:2px solid var(--teal);outline-offset:1px;}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px;}
-.drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #c9d0d8;border-radius:12px;background:#fff;padding:12px;font-size:13.5px;color:var(--muted);cursor:pointer;}
+.f>.drop,.drop{display:flex;font-weight:400;margin:0;align-items:center;gap:12px;border:1.5px dashed #c9d0d8;border-radius:12px;background:#fff;padding:12px;font-size:13.5px;color:var(--muted);cursor:pointer;}
 .drop .ph{width:52px;height:52px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;color:var(--ink);overflow:hidden;}
 .drop .ph img{max-width:100%;max-height:100%;object-fit:contain;}
 .drop .rm{margin-left:auto;padding-left:12px;flex:none;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer;}
@@ -71,6 +71,12 @@ input,select,button{font-family:inherit;}
 .det{padding:4px 0 12px;}
 .empty{color:var(--muted);font-size:14px;padding:8px 0;}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;}
+.team{display:block;margin:26px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.mail{display:flex;gap:8px;margin-top:8px;}
+.mail input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:46px;}
+.mail button{border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;padding:0 16px;cursor:pointer;min-height:46px;}
+.rmv{margin-top:10px;background:none;border:0;color:var(--red);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0;}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:20px;padding:9px 16px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;}
 .toast.on{opacity:1;}
 </style>
@@ -78,8 +84,8 @@ input,select,button{font-family:inherit;}
 <body>
 <header class="top"><div class="in">
   <div class="brand"><span class="dot"></span>MAPLEY<span class="who" id="who" hidden></span></div>
-  <h1 id="h1">Make a demo</h1>
-  <p id="sub">Show a business its own booking page.</p>
+  <h1 id="h1">See your booking page</h1>
+  <p id="sub">Fill this in and see what a booking page for your business would look like. Takes a minute.</p>
   <div class="tabs" id="tabs" hidden><button data-t="make" class="on">Make a demo</button><button data-t="list">Demos</button></div>
 </div></header>
 <main class="wrap" id="main"></main>
@@ -116,23 +122,32 @@ function copy(text){
 }
 function waLink(d){ return 'https://wa.me/?text='+encodeURIComponent('Here’s what a booking page for '+d.name+' could look like. Have a go at booking: '+demoUrl(d.slug)); }
 
-var me=null, code=read('mapley_demo_code')||'', tab='make', f={trade:0,colour:COLS[0],wants:{},logo:''}, made=null, list=null, open=null;
+var me=null, code=read('mapley_demo_code')||'', tab='make', f={trade:0,colour:COLS[0],wants:{},logo:''}, made=null, list=null, open=null, sure=null;
 
 function start(){
-  if(!code){ gate(); return; }
+  if(!code){ if(/[?&]team\b/.test(location.search)) gate(); else publicMode(); return; }
   post('/api/demo/check',{code:code}).then(function(r){ me=r; afterIn(); }).catch(function(e){ store('mapley_demo_code',null); code=''; gate(e.message); });
+}
+function publicMode(){
+  me=null; $('who').hidden=true; $('tabs').hidden=true;
+  $('h1').textContent='See your booking page';
+  $('sub').textContent='Fill this in and see what a booking page for your business would look like. Takes a minute.';
+  renderMake();
 }
 function gate(err){
   $('who').hidden=true; $('tabs').hidden=true;
   $('main').innerHTML='<div class="card"><h3>Enter your passcode</h3><div class="f"><input type="password" id="pc" autocomplete="current-password" placeholder="Passcode"></div>'+
-    '<button class="go" id="pcgo">Continue</button><p class="err" id="pcerr">'+esc(err||'')+'</p></div>';
+    '<button class="go" id="pcgo">Continue</button><p class="err" id="pcerr">'+esc(err||'')+'</p></div>'+
+    '<button class="team" id="pub">Back to making a demo</button>';
+  $('h1').textContent='Team sign-in'; $('sub').textContent='For Mapley partners.';
+  $('pub').onclick=publicMode;
   var go=function(){ var v=$('pc').value.trim(); if(!v) return; $('pcgo').disabled=true;
     post('/api/demo/check',{code:v}).then(function(r){ code=v; store('mapley_demo_code',v); me=r; afterIn(); }).catch(function(e){ $('pcerr').textContent=e.message; $('pcgo').disabled=false; }); };
   $('pcgo').onclick=go; $('pc').onkeydown=function(e){ if(e.key==='Enter') go(); };
 }
 function afterIn(){
   $('who').hidden=false; $('who').innerHTML=esc(me.name)+'<button id="out">Sign out</button>';
-  $('out').onclick=function(){ store('mapley_demo_code',null); code=''; me=null; gate(); };
+  $('out').onclick=function(){ store('mapley_demo_code',null); code=''; me=null; made=null; publicMode(); };
   $('tabs').hidden=false; show(tab);
 }
 $('tabs').onclick=function(e){ var b=e.target.closest('[data-t]'); if(b) show(b.dataset.t); };
@@ -150,19 +165,22 @@ function renderMake(){
   var groups=[]; TRADES.forEach(function(t){ if(groups.indexOf(t[1])<0) groups.push(t[1]); });
   var T=TRADES[f.trade];
   $('main').innerHTML=
-    '<div class="f"><label for="nm">Business name</label><input type="text" id="nm" maxlength="40" value="'+esc(f.name||'')+'" placeholder="e.g. Rees Building"></div>'+
+    '<div class="f"><label for="nm">'+(me?'Business name':'Your business name')+'</label><input type="text" id="nm" maxlength="40" value="'+esc(f.name||'')+'" placeholder="e.g. Rees Building"></div>'+
     '<div class="f"><label for="tn">Town</label><input type="text" id="tn" maxlength="30" value="'+esc(f.town||'')+'" placeholder="e.g. Cardiff"></div>'+
     '<div class="f"><label for="tr">Type of business</label><select id="tr">'+groups.map(function(g){ return '<optgroup label="'+esc(g)+'">'+TRADES.map(function(t,i){ return t[1]===g?'<option value="'+i+'"'+(i===f.trade?' selected':'')+'>'+esc(t[0])+'</option>':''; }).join('')+'</optgroup>'; }).join('')+'</select>'+
-      '<input type="text" id="oth" maxlength="40" placeholder="What do they do? e.g. Mobile mechanic" value="'+esc(f.other||'')+'" style="margin-top:8px"'+(T[0]==='Something else'?'':' hidden')+'>'+
+      '<input type="text" id="oth" maxlength="40" placeholder="'+(me?'What do they do?':'What do you do?')+' e.g. Mobile mechanic" value="'+esc(f.other||'')+'" style="margin-top:8px"'+(T[0]==='Something else'?'':' hidden')+'>'+
       '<p class="hint">Page style: '+esc(STY[T[2]])+'</p></div>'+
     '<div class="f"><label>Logo</label><label class="drop" for="lg"><span class="ph" id="ph">'+(f.logo?'<img src="'+esc(f.logo)+'" alt="">':esc((f.name||'?').charAt(0).toUpperCase()))+'</span>'+
-      '<span id="lgt">'+(f.logo?'Logo added':'Take a photo of their logo or pick one. Optional: the name is used if you skip it.')+'</span>'+(f.logo?'<button class="rm" id="rm" type="button">Remove</button>':'')+'</label>'+
+      '<span id="lgt">'+(f.logo?'Logo added':(me?'Take a photo of their logo or pick one. Optional: the name is used if you skip it.':'Add your logo. Optional: your name is used if you skip it.'))+'</span>'+(f.logo?'<button class="rm" id="rm" type="button">Remove</button>':'')+'</label>'+
       '<input type="file" id="lg" accept="image/*" hidden></div>'+
-    '<div class="f"><label>Their colour</label><div class="sw" id="sw">'+COLS.map(function(c){ return '<button type="button" aria-label="Colour '+c+'" class="'+(c===f.colour?'on':'')+'" style="background:'+c+'" data-c="'+c+'"></button>'; }).join('')+
-      '<label>Other <input type="color" id="cp" value="'+esc(f.colour)+'"></label></div><p class="hint">Match their sign, van or shop front.</p></div>'+
-    '<div class="f"><label>What caught their interest?</label><div class="chips" id="wants">'+WANTS.map(function(w){ return '<button type="button" data-w="'+esc(w)+'" class="'+(f.wants[w]?'on':'')+'">'+esc(w)+(NOT_BUILT[w]?' <span class="nb">· not built</span>':'')+'</button>'; }).join('')+'</div>'+
-      '<p class="hint">Tick what they asked about, even things Mapley doesn’t do yet. You can change this later.</p></div>'+
-    '<button class="go" id="go">Make the demo</button><p class="err" id="err"></p><p class="foot">Demos last 30 days.</p>';
+    '<div class="f"><label>'+(me?'Their colour':'Your colour')+'</label><div class="sw" id="sw">'+COLS.map(function(c){ return '<button type="button" aria-label="Colour '+c+'" class="'+(c===f.colour?'on':'')+'" style="background:'+c+'" data-c="'+c+'"></button>'; }).join('')+
+      '<label>Other <input type="color" id="cp" value="'+esc(f.colour)+'"></label></div><p class="hint">'+(me?'Match their sign, van or shop front.':'Match your sign, van or shop front.')+'</p></div>'+
+    '<div class="f"><label>'+(me?'What caught their interest?':'What would you use it for?')+'</label><div class="chips" id="wants">'+WANTS.map(function(w){ return '<button type="button" data-w="'+esc(w)+'" class="'+(f.wants[w]?'on':'')+'">'+esc(w)+(NOT_BUILT[w]&&me?' <span class="nb">· not built</span>':(NOT_BUILT[w]?' <span class="nb">· coming</span>':''))+'</button>'; }).join('')+'</div>'+
+      '<p class="hint">'+(me?'Tick what they asked about, even things Mapley doesn’t do yet. You can change this later.':'Tick any that matter to you. It helps us know what to build next.')+'</p></div>'+
+    '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+    '<button class="go" id="go">'+(me?'Make the demo':'Show me my page')+'</button><p class="err" id="err"></p><p class="foot">'+(me?'Demos last 30 days.':'Free to try. Your demo link works for 30 days.')+'</p>'+
+    (me?'':'<button class="team" id="teamin">Team sign-in</button>');
+  if($('teamin')) $('teamin').onclick=function(){ gate(); };
   $('nm').oninput=function(e){ f.name=e.target.value; if(!f.logo) $('ph').textContent=(f.name||'?').charAt(0).toUpperCase(); };
   $('tn').oninput=function(e){ f.town=e.target.value; };
   $('oth').oninput=function(e){ f.other=e.target.value; };
@@ -192,15 +210,31 @@ function upload(file){
 function make(){
   var T=TRADES[f.trade], name=(f.name||'').trim();
   if(!name){ $('err').textContent='Add the business name.'; $('nm').focus(); return; }
-  if(T[0]==='Something else'&&!(f.other||'').trim()){ $('err').textContent='Type what they do.'; $('oth').focus(); return; }
-  $('go').disabled=true; $('go').textContent='Making it…';
-  post('/api/demo',{code:code,name:name,town:(f.town||'').trim(),trade:T[0],tradeOther:T[0]==='Something else'?f.other.trim():'',style:T[2],sample:T[3],colour:f.colour,logo:f.logo,
+  if(T[0]==='Something else'&&!(f.other||'').trim()){ $('err').textContent=me?'Type what they do.':'Type what you do.'; $('oth').focus(); return; }
+  $('go').disabled=true; $('go').textContent=me?'Making it…':'Building your page…';
+  post('/api/demo',{code:me?code:'',website:($('hp')||{}).value||'',name:name,town:(f.town||'').trim(),trade:T[0],tradeOther:T[0]==='Something else'?f.other.trim():'',style:T[2],sample:T[3],colour:f.colour,logo:f.logo,
     wants:Object.keys(f.wants).filter(function(k){return f.wants[k];})})
   .then(function(r){ made=r.demo; list=null; renderMade(); window.scrollTo(0,0); })
-  .catch(function(e){ $('err').textContent=e.message; $('go').disabled=false; $('go').textContent='Make the demo'; });
+  .catch(function(e){ $('err').textContent=e.message; $('go').disabled=false; $('go').textContent=me?'Make the demo':'Show me my page'; });
 }
 function renderMade(){
   var d=made, u=demoUrl(d.slug);
+  if(!me){
+    $('main').innerHTML='<div class="card ready"><h3>Your page is ready</h3><p class="hint" style="margin:0">Open it and have a go at booking, like your customers would.</p>'+
+      '<div class="link"><span>'+esc(u.replace(/^https?:\/\//,''))+'</span></div>'+
+      '<div class="row2"><a class="b2 wa" href="'+esc(u)+'" target="_blank" rel="noopener">Open my page</a><button class="b2" id="cp">Copy link</button></div></div>'+
+      '<div class="card" id="mailcard"><h3>Email me my link</h3><p class="hint" style="margin:0">So you can find it later. We’ll only use it to send your link and reply if you get in touch.</p>'+
+      '<div class="mail"><input type="email" id="em" autocomplete="email" placeholder="you@example.com"><button id="emgo">Send</button></div><p class="err" id="emerr"></p></div>'+
+      '<div class="card"><h3>Want it for real?</h3><p class="hint" style="margin:0 0 10px">Your own prices, team and hours. Flat monthly fee, no cut of your takings.</p><a class="b2" href="/getstarted">Get started</a></div>'+
+      '<button class="team" id="again">Try another</button>';
+    $('cp').onclick=function(){ copy(u); };
+    $('again').onclick=function(){ made=null; f={trade:0,colour:COLS[0],wants:{},logo:''}; renderMake(); window.scrollTo(0,0); };
+    var send=function(){ var v=$('em').value.trim(); if(!v) return; $('emgo').disabled=true;
+      post('/api/demo/email',{slug:d.slug,email:v}).then(function(){ $('mailcard').innerHTML='<h3>Sent</h3><p class="hint" style="margin:0">Check your inbox for '+esc(v)+'. If it’s not there, look in junk.</p>'; })
+        .catch(function(e){ $('emerr').textContent=e.message; $('emgo').disabled=false; }); };
+    $('emgo').onclick=send; $('em').onkeydown=function(e){ if(e.key==='Enter') send(); };
+    return;
+  }
   $('main').innerHTML='<div class="card ready"><h3>Ready: '+esc(d.name)+'</h3><p class="hint" style="margin:0">Show it now, or send them the link.</p>'+
     '<div class="link"><span>'+esc(u.replace(/^https?:\/\//,''))+'</span></div>'+
     '<div class="row2" style="margin-bottom:8px"><a class="b2" href="'+esc(u)+'?preview=1" target="_blank" rel="noopener">Open it</a><button class="b2" id="cp">Copy link</button></div>'+
@@ -235,18 +269,22 @@ function renderList(){
   list.forEach(function(d){
     var ended=new Date(d.expiresAt)<new Date(), hot=d.opens>=2;
     h+='<button class="demo" data-s="'+esc(d.slug)+'"><div class="l1"><span>'+esc(d.name)+'</span><span class="pill'+(ended?' end':(hot?' hot':''))+'">'+(ended?'Ended':(hot?'Hot':(d.opens?'Opened once':'Not opened')))+'</span></div>'+
-      '<div class="l2">'+esc(d.trade==='Something else'?d.tradeOther:d.trade)+(d.town?' · '+esc(d.town):'')+' · made '+ago(d.createdAt)+(me.all?' by '+esc(d.madeBy):'')+' · opened '+d.opens+' time'+(d.opens===1?'':'s')+(d.lastOpenAt?', last '+ago(d.lastOpenAt):'')+'</div></button>';
+      '<div class="l2">'+esc(d.trade==='Something else'?d.tradeOther:d.trade)+(d.town?' · '+esc(d.town):'')+' · made '+ago(d.createdAt)+(me.all?' by '+esc(d.madeBy==='Website'?'the website':d.madeBy):'')+(d.email?' · '+esc(d.email):'')+' · opened '+d.opens+' time'+(d.opens===1?'':'s')+(d.lastOpenAt?', last '+ago(d.lastOpenAt):'')+'</div></button>';
     if(open===d.slug){
       h+='<div class="det"><div class="link"><span>'+esc(demoUrl(d.slug).replace(/^https?:\/\//,''))+'</span></div>'+
         '<div class="row2" style="margin-bottom:8px"><a class="b2 sm" href="'+esc(demoUrl(d.slug))+'?preview=1" target="_blank" rel="noopener">Open it</a><button class="b2 sm" data-copy="'+esc(d.slug)+'">Copy link</button></div>'+
         (ended?'':'<a class="b2 sm wa" href="'+esc(waLink(d))+'" target="_blank" rel="noopener" style="margin-bottom:10px">Send on WhatsApp</a>')+
-        '<p class="hint" style="margin:6px 0">What caught their interest</p><div class="chips" data-wants="'+esc(d.slug)+'">'+WANTS.map(function(w){ return '<button type="button" data-w="'+esc(w)+'" class="'+((d.wants||[]).indexOf(w)>-1?'on':'')+'">'+esc(w)+'</button>'; }).join('')+'</div></div>';
+        '<p class="hint" style="margin:6px 0">What caught their interest</p><div class="chips" data-wants="'+esc(d.slug)+'">'+WANTS.map(function(w){ return '<button type="button" data-w="'+esc(w)+'" class="'+((d.wants||[]).indexOf(w)>-1?'on':'')+'">'+esc(w)+'</button>'; }).join('')+'</div>'+
+        (me.all?(sure===d.slug?'<div class="row2" style="margin-top:10px"><button class="b2 sm" data-rmyes="'+esc(d.slug)+'" style="color:var(--red);border-color:var(--red)">Yes, remove it</button><button class="b2 sm" data-rmno="1">Keep it</button></div>':'<button class="rmv" data-rm="'+esc(d.slug)+'">Remove this demo</button>'):'')+'</div>';
     }
   });
   h+='</div><p class="foot">Hot means they opened it twice or more. Ended demos stop working after 30 days.</p>';
   $('main').innerHTML=h;
   $('main').onclick=function(e){
     var c=e.target.closest('[data-copy]'); if(c){ copy(demoUrl(c.dataset.copy)); return; }
+    var rm=e.target.closest('[data-rm]'); if(rm){ sure=rm.dataset.rm; renderList(); return; }
+    if(e.target.closest('[data-rmno]')){ sure=null; renderList(); return; }
+    var ry=e.target.closest('[data-rmyes]'); if(ry){ post('/api/demo/remove',{code:code,slug:ry.dataset.rmyes}).then(function(){ list=list.filter(function(x){return x.slug!==ry.dataset.rmyes;}); sure=null; open=null; renderList(); toast('Removed'); }).catch(function(er){ toast(er.message); }); return; }
     var w=e.target.closest('[data-w]'), box=e.target.closest('[data-wants]');
     if(w&&box){ var d=list.find(function(x){return x.slug===box.dataset.wants;}), arr=(d.wants||[]).slice(), i=arr.indexOf(w.dataset.w);
       if(i>-1) arr.splice(i,1); else arr.push(w.dataset.w); w.classList.toggle('on');

@@ -258,7 +258,8 @@ function doneHtml(){
   var q=D.style==='quote';
   return '<div class="fin"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>'+(q?'Request sent':'You’re booked in')+(first?', '+esc(first):'')+'</h2>'+
     '<p>'+(q?esc(D.name)+' gets your request straight away and replies with a price.':'You’d get a confirmation email now, and a reminder the day before.')+'</p>'+
-    '<div class="note"><b>This is a demo.</b> Nothing was booked and no emails were sent.<br><br>Like it? This could be the real booking page for '+esc(D.name)+', in your colours, with your own prices and team. '+(D.madeBy?'Ask '+esc(D.madeBy)+' to set it up for you.':'Ask us to set it up for you.')+'</div>'+
+    '<div class="note"><b>This is a demo.</b> Nothing was booked and no emails were sent.<br><br>Like it? This could be the real booking page for '+esc(D.name)+', in your colours, with your own prices and team. '+(D.madeBy&&D.madeBy!=='Website'?'Ask '+esc(D.madeBy)+' to set it up for you.':'Flat monthly fee, no cut of your takings.')+'</div>'+
+    (D.madeBy==='Website'?'<a class="again" href="/getstarted" style="display:inline-block;text-decoration:none;margin-right:8px;background:#13b9a6;border-color:#13b9a6;color:#04201c;font-weight:600">Get it for real</a>':'')+
     '<button class="again" id="again">Try it again</button></div>';
 }
 function bindDone(){ $('again').onclick=function(){ st={step:0}; render(); window.scrollTo(0,0); }; }
