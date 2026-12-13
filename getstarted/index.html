@@ -102,6 +102,7 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
 .done h2{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.4px;}
 .done p{color:var(--muted);font-size:14.5px;margin-top:12px;max-width:380px;margin:12px auto 0;}
 .foot{text-align:center;font-size:11.5px;color:var(--muted2);margin-top:26px;}
+@media (max-width:899px){input,select,textarea{font-size:16px!important;}}
 </style>
 </head>
 <body>
@@ -148,6 +149,7 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
     <form id="form" autocomplete="on">
       <div class="hp"><label>Leave this empty<input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div id="sections"></div>
+      <div class="f" style="margin-top:16px"><label for="dcode">Discount code <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input type="text" id="dcode" maxlength="30" autocomplete="off" placeholder="e.g. MAPLEY10-AB12" style="text-transform:uppercase"></div>
       <div class="consent"><label class="chk"><input type="checkbox" id="consent"><span>I'm happy for Mapley to use these details to build and run my booking page. I can ask for them to be changed or removed at any time.</span></label></div>
       <div class="errbox" id="errbox"></div>
       <button type="submit" class="submit" id="submitBtn">Send to the Mapley team</button>
@@ -166,6 +168,8 @@ input::placeholder,textarea::placeholder{color:#b2bac4;}
 
 <script>
 var API = 'https://saints.mapleytech.com';
+// A discount code from the day-7 feedback page arrives as ?code=
+try{ var _c=new URLSearchParams(location.search).get('code'); if(_c){ document.addEventListener('DOMContentLoaded',function(){ var el=document.getElementById('dcode'); if(el) el.value=_c.slice(0,30); }); var el0=document.getElementById('dcode'); if(el0) el0.value=_c.slice(0,30); } }catch(e){}
 
 /* ============================================================
    CONFIG — each trade's question set. Add a trade = add a key.
@@ -403,7 +407,8 @@ document.getElementById('form').addEventListener('submit', async function(e){
     for(var n=0;n<files.length;n++){ try{ media.push(await uploadFile(files[n])); }catch(e2){} }
 
     var payload={ website: (document.getElementById('hp')||{}).value||'', businessType:biz, bizName:bizName, email:email,
-      answers: collectAnswers(), media: media, consent: document.getElementById('consent').checked };
+      answers: collectAnswers(), media: media, consent: document.getElementById('consent').checked,
+      discountCode: ((document.getElementById('dcode')||{}).value||'').trim() };
     var r=await fetch(API+'/api/onboarding',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     var j=await r.json().catch(function(){return{};});
     if(!r.ok||!j.success) throw new Error(j.error||'Something went wrong.');

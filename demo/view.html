@@ -106,30 +106,10 @@ input,textarea,select,button{font-family:var(--sans);}
 <body>
 <div class="app" id="app"><div class="msg"><p>Loading…</p></div></div>
 
+<script src="/demo/samples.js"></script>
 <script>
 (function(){
 var API='https://saints.mapleytech.com';
-/* Sample content for each kind of business. Prices and names are examples only. */
-var SAMPLE={
-  barber:{who:'Choose your barber',role:'Barber',team:['Alex','Jay','Sam'],svcs:[['Skin fade',40,22],['Classic cut',30,18],['Beard trim',20,12],['Cut & beard',50,28],['Kids cut',30,14]]},
-  hair:{who:'Choose your stylist',role:'Stylist',team:['Kirsty','Megan','Lou'],svcs:[['Cut & blow dry',60,45],['Full colour',120,85],['Balayage',180,120],['Root tint',90,55],['Blow dry',45,28]]},
-  nails:{who:'Choose your technician',role:'Nail technician',team:['Chloe','Amy','Jess'],svcs:[['Gel manicure',45,25],['BIAB infills',60,32],['Acrylic full set',90,40],['Gel pedicure',50,28],['Removal',20,10]]},
-  beauty:{who:'Choose your therapist',role:'Therapist',team:['Sophie','Ella','Rae'],svcs:[['Classic lash set',90,45],['Lash infill',60,30],['Brow lamination',45,35],['Brow wax & tint',30,18],['Facial',60,40]]},
-  tattoo:{who:'Choose your artist',role:'Artist',team:['Dex','Mia','Rob'],svcs:[['Consultation',30,0],['Small piece',60,80],['Half day',240,250],['Full day',420,450]]},
-  therapy:{who:'Choose your therapist',role:'Therapist',team:['Hannah','Tom','Priya'],svcs:[['Sports massage',60,45],['Deep tissue',45,40],['Back & shoulders',30,30],['First assessment',45,50]]},
-  pets:{who:'Choose your groomer',role:'Groomer',team:['Beth','Callum','Zoe'],svcs:[['Small dog full groom',90,35],['Large dog full groom',120,55],['Bath & brush',60,25],['Nail clip',15,8]]},
-  fitness:{who:'Choose your trainer',role:'Trainer',team:['Ryan','Kate','Leon'],svcs:[['1-to-1 session',60,35],['Taster session',30,15],['Couples session',60,50],['Fitness assessment',45,25]]},
-  general:{who:'Choose who',role:'Team',team:['Alex','Sam','Jo'],svcs:[['Standard appointment',60,40],['Short appointment',30,25],['Consultation',30,0],['Extended appointment',90,60]]},
-  clean:{svcs:[['Lounge carpet',45,45],['Stairs & landing',45,40],['3-seater sofa',60,55],['Bedroom carpet',30,30],['Whole house',240,180]]},
-  mobile:{svcs:[['Standard visit',60,40],['Full service',120,75],['Quick visit',30,25]]},
-  quote:{jobs:['New job','Repair','Something else']}
-};
-/* Quote-first trades get job types that fit the trade */
-var JOBS={'Builder':['Extension','Kitchen','Bathroom','Repair','Something else'],'Plumber':['Leak or repair','Boiler','Bathroom','New install','Something else'],
-  'Electrician':['Fault or repair','Rewire','New sockets or lights','EV charger','Something else'],'Roofer':['Leak','Repair','New roof','Gutters','Something else'],
-  'Plasterer':['Ceiling','Walls','Skim','Rendering','Something else'],'Painter & decorator':['One room','Whole house','Outside','Wallpaper','Something else'],
-  'Joiner / carpenter':['Doors','Kitchen','Built-in storage','Flooring','Something else'],'Landscaper':['Patio','Fencing','Turf','Garden design','Something else'],
-  'Locksmith':['Locked out','Change locks','New locks','Something else'],'Photographer':['Wedding','Portraits','Event','Business','Something else']};
 
 var $=function(id){return document.getElementById(id);};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -140,28 +120,47 @@ function pad(n){return (n<10?'0':'')+n;}
 
 var slug=(location.pathname.split('/').filter(Boolean)[1]||'').slice(0,60);
 var preview=/[?&]preview=1/.test(location.search);
+var live=/[?&]live=1/.test(location.search);   // inside the editor: settings arrive from the page around it
 var D=null, S=null, st={step:0};
+
+/* their own services replace the samples; quote trades use them as job types */
+function useDemo(d){
+  var base=SAMPLE[d.sample]||SAMPLE.general, own=(d.services||[]).filter(function(x){return x&&x[0];});
+  S={who:base.who,role:base.role,team:base.team,svcs:base.svcs,jobs:base.jobs};
+  if(own.length){ if(d.style==='quote') S.jobs=own.map(function(x){return x[0];}); else S.svcs=own.map(function(x){return [x[0],+x[1]||30,+x[2]||0];}); }
+  else if(d.style==='quote') S.jobs=JOBS[d.trade]||base.jobs;
+  D=d;
+  document.title=d.name+' · Booking';
+  document.documentElement.style.setProperty('--c',d.colour); document.documentElement.style.setProperty('--ci',ink(d.colour));
+}
+window.setDemo=function(d){
+  var styleChanged=!D||D.style!==d.style;
+  useDemo(d);
+  if(styleChanged) st={step:0};
+  if(st.svc!=null&&st.svc>=S.svcs.length) st.svc=null;
+  if(st.job!=null&&st.job>=(S.jobs||[]).length) st.job=null;
+  render();
+};
 
 function fail(title,text){ $('app').innerHTML='<div class="demo-bar">Demo by <b>Mapley</b></div><div class="msg"><h1>'+esc(title)+'</h1><p>'+esc(text)+'</p></div>'; }
 
+if(live){ $('app').innerHTML='<div class="msg"><p>Loading…</p></div>'; return; }
 if(!slug){ fail('No demo here','Check the link you were sent.'); return; }
 fetch(API+'/api/demo/'+encodeURIComponent(slug)+(preview?'?preview=1':'')).then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});}).then(function(res){
   if(res.status===410){ fail('This demo has ended','Demos last 30 days. Ask '+(res.j.madeBy||'whoever sent it')+' for a fresh one.'); return; }
   if(!res.ok||!res.j.demo){ fail('Demo not found','Check the link you were sent.'); return; }
-  D=res.j.demo; S=SAMPLE[D.sample]||SAMPLE.general;
-  document.title=D.name+' · Booking';
-  document.documentElement.style.setProperty('--c',D.colour); document.documentElement.style.setProperty('--ci',ink(D.colour));
+  useDemo(res.j.demo);
   render();
 }).catch(function(){ fail('Couldn’t load the demo','Check your signal and try again.'); });
 
 function steps(){
   if(D.style==='quote') return ['Job','Dates','Details'];
   if(D.style==='home') return ['Service','Time','Details'];
-  return ['Service',(S.role==='Team'?'Who':S.role.split(' ')[0]),'Time','Details'];
+  return ['Service',(S.role==='Team'||/\s/.test(S.role)?'Who':S.role),'Time','Details'];
 }
 function header(){
   var sub=(D.tradeOther||D.trade||'')+(D.town?' · '+D.town:'');
-  return '<div class="demo-bar">Demo by <b>Mapley</b> · sample prices and times</div>'+
+  return '<div class="demo-bar">'+(live?'<b>Preview</b> · tap through it like a customer':'Demo by <b>Mapley</b> · sample times')+'</div>'+
     '<div class="header">'+(D.logo?'<img class="brand-logo" src="'+esc(D.logo)+'" alt="">':'<div class="brand-mark">'+esc(D.name.charAt(0).toUpperCase())+'</div>')+
     '<div class="brand-name">'+esc(D.name)+'</div>'+(sub?'<div class="brand-sub">'+esc(sub)+'</div>':'')+'</div>';
 }
@@ -194,7 +193,7 @@ function whoHtml(){
     list.map(function(v,i){return '<button class="card'+(st.who===i?' selected':'')+'" data-who="'+i+'"><span class="ava">'+(i?esc(v[0].charAt(0)):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>')+'</span><span class="c-info"><span class="c-name">'+esc(v[0])+'</span><br><span class="c-meta">'+esc(v[1])+'</span></span></button>';}).join('');
 }
 function jobHtml(){
-  var jobs=JOBS[D.trade]||S.jobs;
+  var jobs=S.jobs;
   return '<div class="screen-title">Tell us about the job</div><div class="screen-intro">A few details and we’ll come back to you with a price.</div>'+
     '<div class="section-label">What kind of job?</div><div class="chips">'+jobs.map(function(j,i){return '<button class="chip'+(st.job===i?' selected':'')+'" data-job="'+i+'">'+esc(j)+'</button>';}).join('')+'</div>'+
     '<div class="section-label">Describe it</div><div class="field"><textarea id="jobtxt" placeholder="What needs doing, roughly how big, anything we should know">'+esc(st.jobtxt||'')+'</textarea></div>'+
@@ -243,7 +242,7 @@ function detailsHtml(){
   if(st.svc!=null){ var v=S.svcs[st.svc]; rows.push([v[0],money(v[2])]); }
   if(st.who!=null) rows.push(['With',st.who===0?'Anyone':S.team[st.who-1]]);
   if(st.time) rows.push(['When',new Date(st.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+st.time]);
-  if(st.job!=null) rows.push(['Job',(JOBS[D.trade]||S.jobs)[st.job]]);
+  if(st.job!=null) rows.push(['Job',S.jobs[st.job]]);
   if((st.dates||[]).length) rows.push(['Dates',st.dates.map(function(k){return new Date(k+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});}).join(', ')]);
   var addr=D.style!=='shop';
   return '<div class="screen-title">Your details</div><div class="screen-intro">So we can confirm and send you a reminder.</div>'+
@@ -258,8 +257,8 @@ function doneHtml(){
   var q=D.style==='quote';
   return '<div class="fin"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>'+(q?'Request sent':'You’re booked in')+(first?', '+esc(first):'')+'</h2>'+
     '<p>'+(q?esc(D.name)+' gets your request straight away and replies with a price.':'You’d get a confirmation email now, and a reminder the day before.')+'</p>'+
-    '<div class="note"><b>This is a demo.</b> Nothing was booked and no emails were sent.<br><br>Like it? This could be the real booking page for '+esc(D.name)+', in your colours, with your own prices and team. '+(D.madeBy&&D.madeBy!=='Website'?'Ask '+esc(D.madeBy)+' to set it up for you.':'Flat monthly fee, no cut of your takings.')+'</div>'+
-    (D.madeBy==='Website'?'<a class="again" href="/getstarted" style="display:inline-block;text-decoration:none;margin-right:8px;background:#13b9a6;border-color:#13b9a6;color:#04201c;font-weight:600">Get it for real</a>':'')+
+    (live?'<div class="note"><b>That’s what your customers would see.</b> Nothing was booked. Happy with it? Save it to get your own link.</div>':'<div class="note"><b>This is a demo.</b> Nothing was booked and no emails were sent.<br><br>Like it? This could be the real booking page for '+esc(D.name)+', in your colours, with your own prices and team. '+(D.madeBy&&D.madeBy!=='Website'?'Ask '+esc(D.madeBy)+' to set it up for you.':'Flat monthly fee, no cut of your takings.')+'</div>')+
+    (D.madeBy==='Website'&&!live?'<a class="again" href="/getstarted" style="display:inline-block;text-decoration:none;margin-right:8px;background:#13b9a6;border-color:#13b9a6;color:#04201c;font-weight:600">Get it for real</a>':'')+
     '<button class="again" id="again">Try it again</button></div>';
 }
 function bindDone(){ $('again').onclick=function(){ st={step:0}; render(); window.scrollTo(0,0); }; }
