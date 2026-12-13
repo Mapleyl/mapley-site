@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your booking page</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same look as the live Mapley booking pages, coloured with the business's own colour */
+:root{
+  --ink:#111111;--paper:#ffffff;--paper-warm:#faf9f7;--line:#e4e2dd;
+  --muted:#8a867e;--muted-dark:#5f5c56;--radius:4px;
+  --serif:'Cinzel',Georgia,serif;--sans:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --c:#111111;--ci:#ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);color:var(--ink);background:var(--c);min-height:100vh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased;}
+input,textarea,select,button{font-family:var(--sans);}
+@media (max-width:899px){input,select,textarea{font-size:16px!important;}}
+.app{width:100%;max-width:460px;min-height:100vh;background:var(--paper);position:relative;overflow-x:hidden;}
+.demo-bar{background:#0d1016;color:#dfe5ea;font-size:11.5px;text-align:center;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;letter-spacing:.3px;}
+.demo-bar b{color:#13b9a6;font-weight:600;}
+.header{background:var(--c);color:var(--ci);padding:26px 24px 22px;text-align:center;}
+.brand-mark{width:56px;height:56px;margin:0 auto 12px;border:1.5px solid currentColor;opacity:.85;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:20px;}
+.brand-logo{display:block;max-width:200px;max-height:96px;margin:0 auto 12px;object-fit:contain;}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:4px;text-transform:uppercase;line-height:1.25;overflow-wrap:anywhere;}
+.brand-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-top:6px;font-weight:300;}
+
+.progress{display:flex;border-bottom:1px solid var(--line);}
+.progress-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:14px 4px 12px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;}
+.progress-step .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:600;}
+.progress-step.active{color:var(--ink);border-bottom-color:var(--c);}
+.progress-step.active .num{background:var(--c);color:var(--ci);border-color:var(--c);}
+.progress-step.done .num{border-color:var(--ink);color:var(--ink);}
+
+.screen{padding:24px 20px 130px;animation:fade .3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none;}}
+.screen-title{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.5px;margin-bottom:4px;}
+.screen-intro{font-size:13.5px;color:var(--muted-dark);margin-bottom:20px;font-weight:300;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;}
+
+.card{display:flex;align-items:center;gap:14px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;margin-bottom:10px;cursor:pointer;text-align:left;color:var(--ink);}
+.card.selected{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);}
+.check{width:20px;height:20px;border:1.5px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ci);font-size:12px;}
+.card.selected .check{background:var(--c);border-color:var(--c);}
+.c-info{flex:1;min-width:0;}
+.c-name{font-size:15px;font-weight:500;}
+.c-meta{font-size:12px;color:var(--muted);font-weight:300;margin-top:1px;}
+.c-price{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--paper-warm);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;font-weight:600;flex-shrink:0;}
+.card.selected .ava{background:var(--c);color:var(--ci);border-color:var(--c);}
+
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-title{font-family:var(--serif);font-size:15px;font-weight:600;}
+.cal-nav{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);border-radius:50%;cursor:pointer;font-size:15px;color:var(--ink);}
+.cal-nav:disabled{opacity:.3;cursor:default;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-dow{text-align:center;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:4px 0 8px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:14px;border-radius:50%;border:1px solid transparent;background:none;color:var(--ink);}
+.cal-day.available{cursor:pointer;}
+.cal-day.available:hover{background:var(--paper-warm);border-color:var(--line);}
+.cal-day.off{color:#d3cfc7;}
+.cal-day.selected{background:var(--c);color:var(--ci);font-weight:500;}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.slot{padding:12px 4px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);text-align:center;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--ink);}
+.slot.selected{background:var(--c);color:var(--ci);border-color:var(--c);}
+.slot.taken{color:#cfcbc3;cursor:not-allowed;background:var(--paper-warm);text-decoration:line-through;}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;color:var(--ink);}
+.chip.selected{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:500;}
+
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted-dark);font-weight:500;margin-bottom:6px;}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;font-size:15px;color:var(--ink);background:var(--paper);outline:none;}
+.field input:focus,.field textarea:focus{border-color:var(--c);}
+.field textarea{min-height:96px;resize:vertical;}
+.photos{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:var(--radius);padding:12px 14px;font-size:13.5px;color:var(--muted-dark);cursor:pointer;}
+
+.summary{background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px;margin-bottom:18px;}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;}
+.summary span:first-child{color:var(--muted-dark);}
+.summary span:last-child{text-align:right;}
+
+.footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;}
+.btn{flex:1;border:0;border-radius:var(--radius);padding:15px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;background:var(--c);color:var(--ci);}
+.btn:disabled{opacity:.35;cursor:default;}
+.btn.ghost{flex:0 0 auto;background:none;color:var(--muted-dark);border:1px solid var(--line);padding:15px 18px;}
+
+.fin{text-align:center;padding:40px 24px 60px;}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--c);color:var(--ci);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px;}
+.fin h2{font-family:var(--serif);font-size:21px;margin-bottom:8px;}
+.fin p{color:var(--muted-dark);font-weight:300;font-size:14.5px;line-height:1.55;margin-bottom:10px;}
+.fin .note{margin-top:24px;background:#0d1016;color:#dfe5ea;border-radius:10px;padding:18px;text-align:left;font-size:14px;line-height:1.55;}
+.fin .note b{color:#13b9a6;}
+.again{margin-top:18px;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;color:var(--ink);}
+.msg{padding:80px 28px;text-align:center;}
+.msg h1{font-family:var(--serif);font-size:22px;margin-bottom:10px;}
+.msg p{color:var(--muted-dark);font-weight:300;}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="msg"><p>Loading…</p></div></div>
+
+<script>
+(function(){
+var API='https://saints.mapleytech.com';
+/* Sample content for each kind of business. Prices and names are examples only. */
+var SAMPLE={
+  barber:{who:'Choose your barber',role:'Barber',team:['Alex','Jay','Sam'],svcs:[['Skin fade',40,22],['Classic cut',30,18],['Beard trim',20,12],['Cut & beard',50,28],['Kids cut',30,14]]},
+  hair:{who:'Choose your stylist',role:'Stylist',team:['Kirsty','Megan','Lou'],svcs:[['Cut & blow dry',60,45],['Full colour',120,85],['Balayage',180,120],['Root tint',90,55],['Blow dry',45,28]]},
+  nails:{who:'Choose your technician',role:'Nail technician',team:['Chloe','Amy','Jess'],svcs:[['Gel manicure',45,25],['BIAB infills',60,32],['Acrylic full set',90,40],['Gel pedicure',50,28],['Removal',20,10]]},
+  beauty:{who:'Choose your therapist',role:'Therapist',team:['Sophie','Ella','Rae'],svcs:[['Classic lash set',90,45],['Lash infill',60,30],['Brow lamination',45,35],['Brow wax & tint',30,18],['Facial',60,40]]},
+  tattoo:{who:'Choose your artist',role:'Artist',team:['Dex','Mia','Rob'],svcs:[['Consultation',30,0],['Small piece',60,80],['Half day',240,250],['Full day',420,450]]},
+  therapy:{who:'Choose your therapist',role:'Therapist',team:['Hannah','Tom','Priya'],svcs:[['Sports massage',60,45],['Deep tissue',45,40],['Back & shoulders',30,30],['First assessment',45,50]]},
+  pets:{who:'Choose your groomer',role:'Groomer',team:['Beth','Callum','Zoe'],svcs:[['Small dog full groom',90,35],['Large dog full groom',120,55],['Bath & brush',60,25],['Nail clip',15,8]]},
+  fitness:{who:'Choose your trainer',role:'Trainer',team:['Ryan','Kate','Leon'],svcs:[['1-to-1 session',60,35],['Taster session',30,15],['Couples session',60,50],['Fitness assessment',45,25]]},
+  general:{who:'Choose who',role:'Team',team:['Alex','Sam','Jo'],svcs:[['Standard appointment',60,40],['Short appointment',30,25],['Consultation',30,0],['Extended appointment',90,60]]},
+  clean:{svcs:[['Lounge carpet',45,45],['Stairs & landing',45,40],['3-seater sofa',60,55],['Bedroom carpet',30,30],['Whole house',240,180]]},
+  mobile:{svcs:[['Standard visit',60,40],['Full service',120,75],['Quick visit',30,25]]},
+  quote:{jobs:['New job','Repair','Something else']}
+};
+/* Quote-first trades get job types that fit the trade */
+var JOBS={'Builder':['Extension','Kitchen','Bathroom','Repair','Something else'],'Plumber':['Leak or repair','Boiler','Bathroom','New install','Something else'],
+  'Electrician':['Fault or repair','Rewire','New sockets or lights','EV charger','Something else'],'Roofer':['Leak','Repair','New roof','Gutters','Something else'],
+  'Plasterer':['Ceiling','Walls','Skim','Rendering','Something else'],'Painter & decorator':['One room','Whole house','Outside','Wallpaper','Something else'],
+  'Joiner / carpenter':['Doors','Kitchen','Built-in storage','Flooring','Something else'],'Landscaper':['Patio','Fencing','Turf','Garden design','Something else'],
+  'Locksmith':['Locked out','Change locks','New locks','Something else'],'Photographer':['Wedding','Portraits','Event','Business','Something else']};
+
+var $=function(id){return document.getElementById(id);};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ink(h){var n=parseInt(String(h).slice(1),16);if(isNaN(n))return '#fff';var r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#111111':'#ffffff';}
+function money(p){return p?'£'+p:'Free';}
+function dur(m){return m>=60?(m%60?Math.floor(m/60)+'h '+(m%60)+'m':(m/60)+(m===60?' hr':' hrs')):m+' min';}
+function pad(n){return (n<10?'0':'')+n;}
+
+var slug=(location.pathname.split('/').filter(Boolean)[1]||'').slice(0,60);
+var preview=/[?&]preview=1/.test(location.search);
+var D=null, S=null, st={step:0};
+
+function fail(title,text){ $('app').innerHTML='<div class="demo-bar">Demo by <b>Mapley</b></div><div class="msg"><h1>'+esc(title)+'</h1><p>'+esc(text)+'</p></div>'; }
+
+if(!slug){ fail('No demo here','Check the link you were sent.'); return; }
+fetch(API+'/api/demo/'+encodeURIComponent(slug)+(preview?'?preview=1':'')).then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});}).then(function(res){
+  if(res.status===410){ fail('This demo has ended','Demos last 30 days. Ask '+(res.j.madeBy||'whoever sent it')+' for a fresh one.'); return; }
+  if(!res.ok||!res.j.demo){ fail('Demo not found','Check the link you were sent.'); return; }
+  D=res.j.demo; S=SAMPLE[D.sample]||SAMPLE.general;
+  document.title=D.name+' · Booking';
+  document.documentElement.style.setProperty('--c',D.colour); document.documentElement.style.setProperty('--ci',ink(D.colour));
+  render();
+}).catch(function(){ fail('Couldn’t load the demo','Check your signal and try again.'); });
+
+function steps(){
+  if(D.style==='quote') return ['Job','Dates','Details'];
+  if(D.style==='home') return ['Service','Time','Details'];
+  return ['Service',(S.role==='Team'?'Who':S.role.split(' ')[0]),'Time','Details'];
+}
+function header(){
+  var sub=(D.tradeOther||D.trade||'')+(D.town?' · '+D.town:'');
+  return '<div class="demo-bar">Demo by <b>Mapley</b> · sample prices and times</div>'+
+    '<div class="header">'+(D.logo?'<img class="brand-logo" src="'+esc(D.logo)+'" alt="">':'<div class="brand-mark">'+esc(D.name.charAt(0).toUpperCase())+'</div>')+
+    '<div class="brand-name">'+esc(D.name)+'</div>'+(sub?'<div class="brand-sub">'+esc(sub)+'</div>':'')+'</div>';
+}
+function progress(){
+  var s=steps(); return '<div class="progress">'+s.map(function(x,i){return '<div class="progress-step'+(i===st.step?' active':(i<st.step?' done':''))+'"><span class="num">'+(i+1)+'</span><span>'+esc(x)+'</span></div>';}).join('')+'</div>';
+}
+function render(){
+  var s=steps(), last=s.length-1, body='', ok=false, name=s[st.step];
+  if(st.step>last){ $('app').innerHTML=header()+doneHtml(); bindDone(); window.scrollTo(0,0); return; }
+  if(name==='Service'){ body=serviceHtml(); ok=st.svc!=null; }
+  else if(name==='Job'){ body=jobHtml(); ok=st.job!=null; }
+  else if(name==='Time'){ body=timeHtml(); ok=!!st.time; }
+  else if(name==='Dates'){ body=datesHtml(); ok=(st.dates||[]).length>0; }
+  else if(name==='Details'){ body=detailsHtml(); ok=true; }
+  else { body=whoHtml(); ok=st.who!=null; }
+  $('app').innerHTML=header()+progress()+'<div class="screen">'+body+'</div>'+
+    '<div class="footer">'+(st.step>0?'<button class="btn ghost" id="back">Back</button>':'')+
+    '<button class="btn" id="next"'+(ok?'':' disabled')+'>'+(st.step===last?(D.style==='quote'?'Send my request':'Confirm booking'):'Continue')+'</button></div>';
+  if($('back')) $('back').onclick=function(){ st.step--; render(); };
+  $('next').onclick=function(){ st.step++; render(); window.scrollTo(0,0); };
+  bind();
+}
+function serviceHtml(){
+  return '<div class="screen-title">Choose a service</div><div class="screen-intro">'+(D.style==='home'?'We come to you. Pick what you need and a time.':'Pick what you’d like and we’ll find you a time.')+'</div>'+
+    S.svcs.map(function(v,i){return '<button class="card'+(st.svc===i?' selected':'')+'" data-svc="'+i+'"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="c-info"><span class="c-name">'+esc(v[0])+'</span><br><span class="c-meta">'+dur(v[1])+'</span></span><span class="c-price">'+money(v[2])+'</span></button>';}).join('');
+}
+function whoHtml(){
+  var list=[['Anyone','Whoever’s free first']].concat(S.team.map(function(n){return [n,S.role];}));
+  return '<div class="screen-title">'+esc(S.who)+'</div><div class="screen-intro">Pick someone, or let us choose.</div>'+
+    list.map(function(v,i){return '<button class="card'+(st.who===i?' selected':'')+'" data-who="'+i+'"><span class="ava">'+(i?esc(v[0].charAt(0)):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>')+'</span><span class="c-info"><span class="c-name">'+esc(v[0])+'</span><br><span class="c-meta">'+esc(v[1])+'</span></span></button>';}).join('');
+}
+function jobHtml(){
+  var jobs=JOBS[D.trade]||S.jobs;
+  return '<div class="screen-title">Tell us about the job</div><div class="screen-intro">A few details and we’ll come back to you with a price.</div>'+
+    '<div class="section-label">What kind of job?</div><div class="chips">'+jobs.map(function(j,i){return '<button class="chip'+(st.job===i?' selected':'')+'" data-job="'+i+'">'+esc(j)+'</button>';}).join('')+'</div>'+
+    '<div class="section-label">Describe it</div><div class="field"><textarea id="jobtxt" placeholder="What needs doing, roughly how big, anything we should know">'+esc(st.jobtxt||'')+'</textarea></div>'+
+    '<label class="photos"><input type="file" accept="image/*" multiple hidden id="ph"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span id="phl">'+(st.photos?st.photos+' photo'+(st.photos>1?'s':'')+' added':'Add photos (optional)')+'</span></label>';
+}
+/* calendar: next 5 weeks, closed Sundays; some slots shown as taken so it looks real */
+function days(){
+  var out=[], d=new Date(); d.setHours(0,0,0,0);
+  for(var i=1;i<=35;i++){ var x=new Date(d); x.setDate(d.getDate()+i); out.push(x); }
+  return out;
+}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function calHtml(multi){
+  var list=days(), first=list[0], month=st.month==null?0:st.month;
+  var base=new Date(first.getFullYear(), first.getMonth()+month, 1);
+  var inMonth=list.filter(function(d){return d.getMonth()===base.getMonth()&&d.getFullYear()===base.getFullYear();});
+  var lastMonth=new Date(list[list.length-1].getFullYear(), list[list.length-1].getMonth(), 1);
+  var lead=(base.getDay()+6)%7, cells='';
+  for(var i=0;i<lead;i++) cells+='<span></span>';
+  var dim=new Date(base.getFullYear(), base.getMonth()+1, 0).getDate();
+  for(var n=1;n<=dim;n++){
+    var d=new Date(base.getFullYear(), base.getMonth(), n), k=key(d);
+    var open=inMonth.some(function(x){return key(x)===k;}) && d.getDay()!==0;
+    var sel=multi?(st.dates||[]).indexOf(k)>-1:st.date===k;
+    cells+='<button class="cal-day'+(open?' available':' off')+(sel?' selected':'')+'"'+(open?' data-day="'+k+'"':' disabled')+'>'+n+'</button>';
+  }
+  return '<div class="cal"><div class="cal-head"><button class="cal-nav" id="pm"'+(month<=0?' disabled':'')+'>‹</button><span class="cal-title">'+base.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</span><button class="cal-nav" id="nm"'+(base>=lastMonth?' disabled':'')+'>›</button></div>'+
+    '<div class="cal-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(x){return '<span class="cal-dow">'+x+'</span>';}).join('')+cells+'</div></div>';
+}
+function timeHtml(){
+  var h='<div class="screen-title">Pick a time</div><div class="screen-intro">'+(D.style==='home'?'Choose when we arrive.':'Choose a day, then a time.')+'</div>'+calHtml(false);
+  if(st.date){
+    var seed=parseInt(st.date.replace(/-/g,''),10), times=[];
+    for(var m=9*60;m<=16*60+30;m+=30) times.push(m);
+    h+='<div class="section-label">Times on '+new Date(st.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div><div class="slots">'+
+      times.map(function(m,i){var taken=((seed+i*7)%5)===0, t=pad(Math.floor(m/60))+':'+pad(m%60);
+        return '<button class="slot'+(taken?' taken':'')+(st.time===t?' selected':'')+'"'+(taken?' disabled':' data-time="'+t+'"')+'>'+t+'</button>';}).join('')+'</div>';
+  }
+  return h;
+}
+function datesHtml(){
+  return '<div class="screen-title">Dates that suit you</div><div class="screen-intro">Tap up to three days. We’ll confirm one when we send your price.</div>'+calHtml(true);
+}
+function detailsHtml(){
+  var rows=[];
+  if(st.svc!=null){ var v=S.svcs[st.svc]; rows.push([v[0],money(v[2])]); }
+  if(st.who!=null) rows.push(['With',st.who===0?'Anyone':S.team[st.who-1]]);
+  if(st.time) rows.push(['When',new Date(st.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+st.time]);
+  if(st.job!=null) rows.push(['Job',(JOBS[D.trade]||S.jobs)[st.job]]);
+  if((st.dates||[]).length) rows.push(['Dates',st.dates.map(function(k){return new Date(k+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});}).join(', ')]);
+  var addr=D.style!=='shop';
+  return '<div class="screen-title">Your details</div><div class="screen-intro">So we can confirm and send you a reminder.</div>'+
+    '<div class="summary">'+rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>';}).join('')+'</div>'+
+    '<div class="field"><label>Your name</label><input id="f-name" autocomplete="name" value="'+esc(st.name||'')+'"></div>'+
+    '<div class="field"><label>Mobile</label><input id="f-phone" type="tel" autocomplete="tel"></div>'+
+    '<div class="field"><label>Email</label><input id="f-email" type="email" autocomplete="email"></div>'+
+    (addr?'<div class="field"><label>Postcode</label><input id="f-post" autocomplete="postal-code"></div>':'');
+}
+function doneHtml(){
+  var first=(st.name||'').split(' ')[0];
+  var q=D.style==='quote';
+  return '<div class="fin"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>'+(q?'Request sent':'You’re booked in')+(first?', '+esc(first):'')+'</h2>'+
+    '<p>'+(q?esc(D.name)+' gets your request straight away and replies with a price.':'You’d get a confirmation email now, and a reminder the day before.')+'</p>'+
+    '<div class="note"><b>This is a demo.</b> Nothing was booked and no emails were sent.<br><br>Like it? This could be the real booking page for '+esc(D.name)+', in your colours, with your own prices and team. '+(D.madeBy?'Ask '+esc(D.madeBy)+' to set it up for you.':'Ask us to set it up for you.')+'</div>'+
+    '<button class="again" id="again">Try it again</button></div>';
+}
+function bindDone(){ $('again').onclick=function(){ st={step:0}; render(); window.scrollTo(0,0); }; }
+function bind(){
+  var a=$('app');
+  a.querySelectorAll('[data-svc]').forEach(function(b){b.onclick=function(){st.svc=+b.dataset.svc;render();};});
+  a.querySelectorAll('[data-who]').forEach(function(b){b.onclick=function(){st.who=+b.dataset.who;render();};});
+  a.querySelectorAll('[data-job]').forEach(function(b){b.onclick=function(){st.job=+b.dataset.job;render();};});
+  a.querySelectorAll('[data-time]').forEach(function(b){b.onclick=function(){st.time=b.dataset.time;render();};});
+  a.querySelectorAll('[data-day]').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.day;
+    if(D.style==='quote'){ st.dates=st.dates||[]; var i=st.dates.indexOf(k); if(i>-1) st.dates.splice(i,1); else if(st.dates.length<3) st.dates.push(k); st.dates.sort(); }
+    else { st.date=k; st.time=null; }
+    render();
+  };});
+  if($('pm')) $('pm').onclick=function(){ st.month=(st.month||0)-1; render(); };
+  if($('nm')) $('nm').onclick=function(){ st.month=(st.month||0)+1; render(); };
+  if($('jobtxt')) $('jobtxt').oninput=function(e){ st.jobtxt=e.target.value; };
+  if($('ph')) $('ph').onchange=function(e){ st.photos=e.target.files.length; $('phl').textContent=st.photos?st.photos+' photo'+(st.photos>1?'s':'')+' added':'Add photos (optional)'; };
+  if($('f-name')) $('f-name').oninput=function(e){ st.name=e.target.value; };
+}
+})();
+</script>
+</body>
+</html>
