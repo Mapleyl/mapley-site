@@ -3,7 +3,7 @@
 /* Sample content for each kind of business. Prices and names are examples only. */
 var SAMPLE={
   barber:{who:'Choose your barber',role:'Barber',team:['Alex','Jay','Sam'],svcs:[['Skin fade',40,22],['Classic cut',30,18],['Beard trim',20,12],['Cut & beard',50,28],['Kids cut',30,14]]},
-  hair:{who:'Choose your stylist',role:'Stylist',team:['Kirsty','Megan','Lou'],svcs:[['Cut & blow dry',60,45],['Full colour',120,85],['Balayage',180,120],['Root tint',90,55],['Blow dry',45,28]]},
+  hair:{who:'Choose your stylist',role:'Stylist',team:['Rhian','Megan','Lou'],svcs:[['Cut & blow dry',60,45],['Full colour',120,85],['Balayage',180,120],['Root tint',90,55],['Blow dry',45,28]]},
   nails:{who:'Choose your technician',role:'Nail technician',team:['Chloe','Amy','Jess'],svcs:[['Gel manicure',45,25],['BIAB infills',60,32],['Acrylic full set',90,40],['Gel pedicure',50,28],['Removal',20,10]]},
   beauty:{who:'Choose your therapist',role:'Therapist',team:['Sophie','Ella','Rae'],svcs:[['Classic lash set',90,45],['Lash infill',60,30],['Brow lamination',45,35],['Brow wax & tint',30,18],['Facial',60,40]]},
   tattoo:{who:'Choose your artist',role:'Artist',team:['Dex','Mia','Rob'],svcs:[['Consultation',30,0],['Small piece',60,80],['Half day',240,250],['Full day',420,450]]},
