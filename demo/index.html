@@ -406,6 +406,7 @@ function renderList(){
         (ended?'':'<a class="b2 sm wa" href="'+esc(waLink(d))+'" target="_blank" rel="noopener" style="margin-bottom:8px">Send on WhatsApp</a>')+
         (d.madeBy!=='Website'&&!fb?'<button class="b2 sm" data-ext="'+esc(d.slug)+'" style="width:100%;margin-bottom:8px">Give it 7 more days</button>':'')+
         '<p class="hint" style="margin:6px 0">'+(d.madeBy==='Website'?'What they’d use it for':'What caught their interest')+'</p><div class="chips" data-wants="'+esc(d.slug)+'">'+WANTS.map(function(w){ return '<button type="button" data-w="'+esc(w)+'" class="'+((d.wants||[]).indexOf(w)>-1?'on':'')+'">'+esc(w)+'</button>'; }).join('')+'</div>'+
+        (me.all&&d.email?'<button class="b2 sm" data-test="'+esc(d.slug)+'" style="width:100%;margin-top:10px">Send the day-7 email now (test)</button>':'')+
         (me.all?(sure===d.slug?'<div class="row2" style="margin-top:10px"><button class="b2 sm" data-rmyes="'+esc(d.slug)+'" style="color:var(--red);border-color:var(--red)">Yes, remove it</button><button class="b2 sm" data-rmno="1">Keep it</button></div>':'<button class="rmv" data-rm="'+esc(d.slug)+'">Remove this demo</button>'):'')+'</div>';
     }
   });
@@ -416,6 +417,9 @@ function renderList(){
     var rm=e.target.closest('[data-rm]'); if(rm){ sure=rm.dataset.rm; renderList(); return; }
     if(e.target.closest('[data-rmno]')){ sure=null; renderList(); return; }
     var ry=e.target.closest('[data-rmyes]'); if(ry){ post('/api/demo/remove',{code:code,slug:ry.dataset.rmyes}).then(function(){ list=list.filter(function(x){return x.slug!==ry.dataset.rmyes;}); sure=null; open=null; renderList(); toast('Removed'); }).catch(function(er){ toast(er.message); }); return; }
+    var tst=e.target.closest('[data-test]'); if(tst){ tst.disabled=true; tst.textContent='Sending…';
+      post('/api/demo/followup-test',{code:code,slug:tst.dataset.test}).then(function(r){ tst.textContent='Sent to '+r.to; toast('Day-7 email sent'); })
+        .catch(function(er){ tst.disabled=false; tst.textContent='Send the day-7 email now (test)'; toast(er.message); }); return; }
     var ex=e.target.closest('[data-ext]'); if(ex){ ex.disabled=true; post('/api/demo/extend',{code:code,slug:ex.dataset.ext}).then(function(r){ var i=list.findIndex(function(x){return x.slug===r.demo.slug;}); list[i]=r.demo; renderList(); toast('Now '+left(r.demo.expiresAt)); }).catch(function(er){ ex.disabled=false; toast(er.message); }); return; }
     var w=e.target.closest('[data-w]'), box=e.target.closest('[data-wants]');
     if(w&&box){ var d=list.find(function(x){return x.slug===box.dataset.wants;}), arr=(d.wants||[]).slice(), i=arr.indexOf(w.dataset.w);
